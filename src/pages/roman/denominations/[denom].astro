@@ -1,0 +1,45 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Listings from "../../../components/Listings.astro";
+import Sources from "../../../components/Sources.astro";
+import PriceBand from "../../../components/PriceBand.astro";
+import { denominations, typesForDenom, typeUrl, rulerMap } from "../../../lib/data.mjs";
+
+export function getStaticPaths() {
+  return denominations.map((d) => ({ params: { denom: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const types = typesForDenom(d.slug);
+const crumbs = [
+  { name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" },
+  { name: "Denominations", url: "/roman/denominations/" }, { name: d.name, url: `/roman/denominations/${d.slug}/` },
+];
+const plural = { denarius: "denarii", aureus: "aurei", sestertius: "sestertii", quinarius: "quinarii", dupondius: "dupondii", as: "asses", antoninianus: "antoniniani", solidus: "solidi" }[d.slug] ?? d.name + "s";
+---
+<Base title={`Roman ${d.name.toLowerCase()}: history, value and coins for sale`} description={`The Roman ${d.name.toLowerCase()} (${d.metal.toLowerCase()}): ${d.summary}`.slice(0, 300)} breadcrumbs={crumbs}>
+  <section class="wrap hero">
+    <p class="eyebrow">{d.metal} · {d.relation}</p>
+    <h1>The Roman {d.name.toLowerCase()}</h1>
+    <p class="lede">{d.summary}</p>
+  </section>
+
+  {types.length > 0 && (
+    <section class="wrap section">
+      <h2>Notable Roman {plural}</h2>
+      <div class="grid grid-wide">
+        {types.map((t) => <a class="card" href={typeUrl(t)}><span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span><h3>{t.title}</h3></a>)}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <h2>What is a Roman {d.name.toLowerCase()} worth?</h2>
+    <PriceBand group={`denom:${d.slug}`} label={`Roman ${plural}`} />
+  </section>
+
+  <div class="wrap">
+    <Listings group={`denom:${d.slug}`} query={d.ebayQuery} page={`denom-${d.slug}`} heading={`Roman ${plural} for sale`} limit={16} />
+  </div>
+
+  <div class="wrap"><Sources ids={d.sources} /></div>
+</Base>

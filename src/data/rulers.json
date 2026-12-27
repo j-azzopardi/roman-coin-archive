@@ -1,0 +1,448 @@
+[
+  {
+    "slug": "julius-caesar",
+    "name": "Julius Caesar",
+    "fullName": "Gaius Julius Caesar",
+    "role": "Dictator",
+    "dynasty": "late-republic",
+    "from": -49,
+    "to": -44,
+    "born": -100,
+    "died": -44,
+    "twelveCaesars": 1,
+    "legends": [
+      "CAESAR",
+      "CAESAR IMP",
+      "CAESAR DICT PERPETVO"
+    ],
+    "bio": "Roman general and statesman who crossed the Rubicon in 49 BC, won the civil war against Pompey and was named dictator for life (dictator perpetuo) in early 44 BC. He was assassinated on the Ides of March, 15 March 44 BC. In his final months he became the first living Roman to have his portrait placed on coins struck in Rome.",
+    "collecting": "Caesar's coins are among the most searched-for Roman coins. His elephant denarius and Venus/Aeneas denarius are the most commonly found types; portrait denarii from 44 BC cost far more.",
+    "ebayQuery": "julius caesar denarius",
+    "match": [
+      "julius caesar",
+      "caesar dict",
+      "caesar elephant",
+      "caesar imp"
+    ],
+    "sources": [
+      "wiki-julius-caesar",
+      "wiki-twelve-caesars",
+      "crro"
+    ]
+  },
+  {
+    "slug": "brutus",
+    "name": "Brutus",
+    "fullName": "Marcus Junius Brutus",
+    "role": "Imperator (assassin of Caesar)",
+    "dynasty": "late-republic",
+    "from": -43,
+    "to": -42,
+    "born": -85,
+    "died": -42,
+    "twelveCaesars": null,
+    "legends": [
+      "BRVT IMP",
+      "BRVTVS"
+    ],
+    "bio": "One of the leaders of the conspiracy that killed Julius Caesar on 15 March 44 BC. He raised an army in the east with Cassius and struck coins to pay it, including the famous EID MAR denarius. He took his own life after defeat at the second battle of Philippi in October 42 BC.",
+    "collecting": "Brutus coins are rare and expensive. The EID MAR denarius is one of the most famous coins of the ancient world.",
+    "ebayQuery": "brutus denarius",
+    "match": [
+      "brutus",
+      "brvt"
+    ],
+    "sources": [
+      "wiki-brutus",
+      "wiki-ides-coin"
+    ]
+  },
+  {
+    "slug": "augustus",
+    "name": "Augustus",
+    "fullName": "Gaius Julius Caesar Augustus (Octavian)",
+    "role": "Emperor",
+    "dynasty": "julio-claudian",
+    "from": -27,
+    "to": 14,
+    "born": -63,
+    "died": 14,
+    "twelveCaesars": 2,
+    "legends": [
+      "CAESAR AVGVSTVS",
+      "AVGVSTVS DIVI F",
+      "CAESAR AVGVSTVS DIVI F PATER PATRIAE"
+    ],
+    "bio": "Caesar's adopted heir, born Gaius Octavius. He defeated Mark Antony and Cleopatra at Actium in 31 BC and in 27 BC received the name Augustus, becoming the first Roman emperor. He reformed the coinage system, which stayed the basis of Roman coinage for well over two centuries.",
+    "collecting": "Augustus struck in huge numbers over a long reign, so his silver denarii, especially the Gaius and Lucius type from Lugdunum, are among the most affordable Twelve Caesars coins.",
+    "ebayQuery": "augustus denarius",
+    "match": [
+      "augustus",
+      "octavian"
+    ],
+    "sources": [
+      "wiki-augustus",
+      "wiki-roman-currency",
+      "ans-intro-roman"
+    ]
+  },
+  {
+    "slug": "tiberius",
+    "name": "Tiberius",
+    "fullName": "Tiberius Caesar Augustus",
+    "role": "Emperor",
+    "dynasty": "julio-claudian",
+    "from": 14,
+    "to": 37,
+    "born": -42,
+    "died": 37,
+    "twelveCaesars": 3,
+    "legends": [
+      "TI CAESAR DIVI AVG F AVGVSTVS"
+    ],
+    "bio": "Stepson and adopted son of Augustus, emperor from AD 14 to 37. He spent his later reign on Capri, leaving Rome in the hands of the Praetorian prefect Sejanus.",
+    "collecting": "Tiberius' denarius with a seated female figure and the legend PONTIF MAXIM is traditionally identified as the 'tribute penny' of the Gospels, which drives strong collector demand.",
+    "ebayQuery": "tiberius denarius",
+    "match": [
+      "tiberius"
+    ],
+    "sources": [
+      "wiki-tiberius",
+      "wiki-tribute-penny"
+    ]
+  },
+  {
+    "slug": "caligula",
+    "name": "Caligula",
+    "fullName": "Gaius Caesar Augustus Germanicus",
+    "role": "Emperor",
+    "dynasty": "julio-claudian",
+    "from": 37,
+    "to": 41,
+    "born": 12,
+    "died": 41,
+    "twelveCaesars": 4,
+    "legends": [
+      "C CAESAR AVG GERM P M TR POT"
+    ],
+    "bio": "Great-grandson of Augustus who ruled from AD 37 until his assassination by members of the Praetorian Guard in AD 41. 'Caligula' (little boot) was a childhood nickname; on coins he is Gaius Caesar.",
+    "collecting": "His short reign makes his gold and silver scarce: CoinWeek notes his silver and gold are usually the hardest types to find when completing a Twelve Caesars set. A Caligula aureus sold for $600,000 at Heritage in January 2025, a world record for the emperor.",
+    "ebayQuery": "caligula coin",
+    "match": [
+      "caligula",
+      "gaius caesar"
+    ],
+    "sources": [
+      "wiki-caligula",
+      "coinweek-12-caesars",
+      "coinweek-heritage-nyinc-2025"
+    ]
+  },
+  {
+    "slug": "claudius",
+    "name": "Claudius",
+    "fullName": "Tiberius Claudius Caesar Augustus Germanicus",
+    "role": "Emperor",
+    "dynasty": "julio-claudian",
+    "from": 41,
+    "to": 54,
+    "born": -10,
+    "died": 54,
+    "twelveCaesars": 5,
+    "legends": [
+      "TI CLAVD CAESAR AVG"
+    ],
+    "bio": "Uncle of Caligula, proclaimed emperor by the Praetorian Guard in AD 41. His reign saw the invasion of Britain in AD 43. He died in AD 54, traditionally said to have been poisoned by his wife Agrippina.",
+    "collecting": "Claudius' bronze coinage, especially the as, is common, including many contemporary local imitations from Britain and Gaul.",
+    "ebayQuery": "claudius roman coin",
+    "match": [
+      "claudius"
+    ],
+    "sources": [
+      "wiki-claudius"
+    ]
+  },
+  {
+    "slug": "nero",
+    "name": "Nero",
+    "fullName": "Nero Claudius Caesar Augustus Germanicus",
+    "role": "Emperor",
+    "dynasty": "julio-claudian",
+    "from": 54,
+    "to": 68,
+    "born": 37,
+    "died": 68,
+    "twelveCaesars": 6,
+    "legends": [
+      "NERO CAESAR AVGVSTVS",
+      "NERO CLAVD CAESAR AVG GER"
+    ],
+    "bio": "Adopted son of Claudius, emperor from AD 54 to 68. His reign included the Great Fire of Rome in AD 64 and the building of the Golden House. He took his own life in AD 68 after being declared a public enemy by the Senate.",
+    "collecting": "Nero reduced the weight of the denarius and aureus around AD 64. His large bronze sestertii are prized for their portraits and architectural reverses.",
+    "ebayQuery": "nero roman coin",
+    "match": [
+      "nero"
+    ],
+    "sources": [
+      "wiki-nero",
+      "wiki-denarius"
+    ]
+  },
+  {
+    "slug": "galba",
+    "name": "Galba",
+    "fullName": "Servius Sulpicius Galba",
+    "role": "Emperor",
+    "dynasty": "four-emperors",
+    "from": 68,
+    "to": 69,
+    "born": -3,
+    "died": 69,
+    "twelveCaesars": 7,
+    "legends": [
+      "SER GALBA IMP CAESAR AVG"
+    ],
+    "bio": "Governor of Hispania Tarraconensis who revolted against Nero and became emperor in June AD 68. He was murdered in the Forum in January AD 69 by supporters of Otho.",
+    "collecting": "A reign of about seven months means fewer coins than for the long-reigning emperors.",
+    "ebayQuery": "galba roman coin",
+    "match": [
+      "galba"
+    ],
+    "sources": [
+      "wiki-galba",
+      "wiki-four-emperors"
+    ]
+  },
+  {
+    "slug": "otho",
+    "name": "Otho",
+    "fullName": "Marcus Salvius Otho",
+    "role": "Emperor",
+    "dynasty": "four-emperors",
+    "from": 69,
+    "to": 69,
+    "born": 32,
+    "died": 69,
+    "twelveCaesars": 8,
+    "legends": [
+      "IMP OTHO CAESAR AVG TR P",
+      "IMP M OTHO CAESAR AVG TR P"
+    ],
+    "bio": "Emperor for about three months in AD 69. He took his own life after his army was defeated by Vitellius' forces at Bedriacum.",
+    "collecting": "Otho struck only gold and silver at Rome, with no bronze coinage, and his coins are scarce for Twelve Caesars collectors.",
+    "ebayQuery": "otho denarius",
+    "match": [
+      "otho"
+    ],
+    "sources": [
+      "wiki-otho",
+      "coinweek-12-caesars"
+    ]
+  },
+  {
+    "slug": "vitellius",
+    "name": "Vitellius",
+    "fullName": "Aulus Vitellius Germanicus",
+    "role": "Emperor",
+    "dynasty": "four-emperors",
+    "from": 69,
+    "to": 69,
+    "born": 15,
+    "died": 69,
+    "twelveCaesars": 9,
+    "legends": [
+      "A VITELLIVS GERM IMP AVG TR P"
+    ],
+    "bio": "Proclaimed emperor by the legions of Germania in January AD 69. He ruled for about eight months before Vespasian's forces took Rome, and was killed in December AD 69.",
+    "collecting": "Short reign, but his denarii appear on the market more often than Otho's.",
+    "ebayQuery": "vitellius denarius",
+    "match": [
+      "vitellius"
+    ],
+    "sources": [
+      "wiki-vitellius",
+      "wiki-four-emperors"
+    ]
+  },
+  {
+    "slug": "vespasian",
+    "name": "Vespasian",
+    "fullName": "Titus Flavius Vespasianus",
+    "role": "Emperor",
+    "dynasty": "flavian",
+    "from": 69,
+    "to": 79,
+    "born": 9,
+    "died": 79,
+    "twelveCaesars": 10,
+    "legends": [
+      "IMP CAESAR VESPASIANVS AVG"
+    ],
+    "bio": "General who was commanding the war in Judaea when he was proclaimed emperor in AD 69. He founded the Flavian dynasty, restored state finances and began the Colosseum.",
+    "collecting": "Vespasian's denarii are plentiful. Coins celebrating the capture of Judaea (IVDAEA) are a popular sub-series.",
+    "ebayQuery": "vespasian denarius",
+    "match": [
+      "vespasian"
+    ],
+    "sources": [
+      "wiki-vespasian",
+      "wiki-flavian"
+    ]
+  },
+  {
+    "slug": "titus",
+    "name": "Titus",
+    "fullName": "Titus Flavius Vespasianus",
+    "role": "Emperor",
+    "dynasty": "flavian",
+    "from": 79,
+    "to": 81,
+    "born": 39,
+    "died": 81,
+    "twelveCaesars": 11,
+    "legends": [
+      "IMP TITVS CAES VESPASIAN AVG",
+      "T CAESAR IMP VESPASIANVS"
+    ],
+    "bio": "Elder son of Vespasian. He captured Jerusalem in AD 70 and ruled from AD 79 to 81, a reign that saw the eruption of Vesuvius and the opening of the Colosseum.",
+    "collecting": "Many Titus coins were struck while he was Caesar under his father, so legends naming him as Caesar are common.",
+    "ebayQuery": "titus denarius",
+    "match": [
+      "titus"
+    ],
+    "sources": [
+      "wiki-titus",
+      "wiki-flavian"
+    ]
+  },
+  {
+    "slug": "domitian",
+    "name": "Domitian",
+    "fullName": "Titus Flavius Domitianus",
+    "role": "Emperor",
+    "dynasty": "flavian",
+    "from": 81,
+    "to": 96,
+    "born": 51,
+    "died": 96,
+    "twelveCaesars": 12,
+    "legends": [
+      "IMP CAES DOMIT AVG GERM",
+      "CAESAR AVG F DOMITIANVS"
+    ],
+    "bio": "Younger son of Vespasian, emperor from AD 81 to 96. He was assassinated in a palace conspiracy in AD 96, and the Senate condemned his memory.",
+    "collecting": "Domitian struck plentiful denarii, many with Minerva reverses, making him one of the most affordable Twelve Caesars.",
+    "ebayQuery": "domitian denarius",
+    "match": [
+      "domitian"
+    ],
+    "sources": [
+      "wiki-domitian",
+      "wiki-flavian"
+    ]
+  },
+  {
+    "slug": "trajan",
+    "name": "Trajan",
+    "fullName": "Marcus Ulpius Traianus",
+    "role": "Emperor",
+    "dynasty": "nerva-antonine",
+    "from": 98,
+    "to": 117,
+    "born": 53,
+    "died": 117,
+    "twelveCaesars": null,
+    "legends": [
+      "IMP TRAIANO AVG GER DAC P M TR P"
+    ],
+    "bio": "Born in Hispania, adopted by Nerva, emperor from AD 98 to 117. Under Trajan the empire reached its greatest extent after the conquest of Dacia.",
+    "collecting": "Trajan's long reign left a large coinage with many architectural and victory reverses.",
+    "ebayQuery": "trajan roman coin",
+    "match": [
+      "trajan"
+    ],
+    "sources": [
+      "wiki-trajan",
+      "wiki-nerva-antonine"
+    ]
+  },
+  {
+    "slug": "hadrian",
+    "name": "Hadrian",
+    "fullName": "Publius Aelius Hadrianus",
+    "role": "Emperor",
+    "dynasty": "nerva-antonine",
+    "from": 117,
+    "to": 138,
+    "born": 76,
+    "died": 138,
+    "twelveCaesars": null,
+    "legends": [
+      "HADRIANVS AVGVSTVS",
+      "IMP CAESAR TRAIAN HADRIANVS AVG"
+    ],
+    "bio": "Trajan's successor, emperor from AD 117 to 138. He toured the provinces, built Hadrian's Wall in Britain and rebuilt the Pantheon in Rome.",
+    "collecting": "His 'travel series' coins name provinces he visited, a popular collecting theme.",
+    "ebayQuery": "hadrian roman coin",
+    "match": [
+      "hadrian"
+    ],
+    "sources": [
+      "wiki-hadrian",
+      "wiki-nerva-antonine"
+    ]
+  },
+  {
+    "slug": "marcus-aurelius",
+    "name": "Marcus Aurelius",
+    "fullName": "Marcus Aurelius Antoninus",
+    "role": "Emperor",
+    "dynasty": "nerva-antonine",
+    "from": 161,
+    "to": 180,
+    "born": 121,
+    "died": 180,
+    "twelveCaesars": null,
+    "legends": [
+      "M ANTONINVS AVG",
+      "AVRELIVS CAESAR AVG PII F"
+    ],
+    "bio": "Philosopher-emperor, author of the Meditations, who ruled from AD 161 to 180, jointly with Lucius Verus until AD 169. Much of his reign was spent fighting on the Danube frontier.",
+    "collecting": "Coins struck while he was Caesar under Antoninus Pius show a young portrait; later issues show the bearded philosopher.",
+    "ebayQuery": "marcus aurelius coin",
+    "match": [
+      "marcus aurelius"
+    ],
+    "sources": [
+      "wiki-marcus-aurelius",
+      "wiki-nerva-antonine"
+    ]
+  },
+  {
+    "slug": "constantine-the-great",
+    "name": "Constantine the Great",
+    "fullName": "Flavius Valerius Constantinus",
+    "role": "Emperor",
+    "dynasty": "constantinian",
+    "from": 306,
+    "to": 337,
+    "born": 272,
+    "died": 337,
+    "twelveCaesars": null,
+    "legends": [
+      "CONSTANTINVS AVG",
+      "CONSTANTINVS P F AVG"
+    ],
+    "bio": "Emperor from AD 306 to 337, sole ruler from 324. He was the first emperor to convert to Christianity, founded Constantinople and introduced the gold solidus.",
+    "collecting": "His bronze coins are among the most common Roman coins and often turn up in uncleaned lots.",
+    "ebayQuery": "constantine the great coin",
+    "match": [
+      "constantine the great",
+      "constantine i"
+    ],
+    "sources": [
+      "wiki-constantine",
+      "wiki-solidus"
+    ]
+  }
+]

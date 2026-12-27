@@ -1,0 +1,58 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Listings from "../../../components/Listings.astro";
+import { rulersChrono } from "../../../lib/data.mjs";
+import { searchUrl, customId, EBAY_CATEGORIES } from "../../../lib/ebay.mjs";
+
+const budgets = [
+  { label: "Starter bronzes", q: "roman bronze coin" },
+  { label: "Silver denarii", q: "roman denarius" },
+  { label: "Certified (NGC)", q: "ngc roman" },
+  { label: "Gold", q: "roman gold aureus" },
+  { label: "Uncleaned lots", q: "uncleaned roman coins" },
+];
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "For sale", url: "/roman/for-sale/" }];
+---
+<Base title="Roman coins for sale: live listings by emperor" description="Authentic ancient Roman coins for sale now: live listings by emperor and coin type, from affordable bronzes to silver denarii and gold, plus a checklist before you buy." breadcrumbs={crumbs}>
+  <section class="wrap hero">
+    <p class="eyebrow">Collector's market</p>
+    <h1>Roman coins for sale</h1>
+    <p class="lede">Live listings from eBay, sorted by emperor and coin. We do not sell coins: we show what is on the market and link to it.</p>
+  </section>
+
+  <section class="wrap section narrow prose">
+    <h2>Before you buy</h2>
+    <ol>
+      <li><strong>Check the seller.</strong> Long trading history, high feedback, and a clear authenticity guarantee and return policy.</li>
+      <li><strong>Match the coin.</strong> Open the ruler's page here and compare the coin with the documented type and its catalogue reference.</li>
+      <li><strong>Be wary of bargains on famous coins.</strong> Cheap Caesar portraits, EID MAR denarii or gold aurei are almost always fakes.</li>
+      <li><strong>Ask about provenance</strong> for expensive coins: where the coin came from and any past auction records.</li>
+    </ol>
+    <p><a href="/roman/guides/spot-fake-roman-coins/">How to spot fake Roman coins →</a></p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Shop by type</h2>
+    <div class="btn-row">
+      {budgets.map((b) => <a class="btn ghost" href={searchUrl({ query: b.q, cid: customId("for-sale", "type") })} rel="sponsored nofollow noopener" target="_blank">{b.label}</a>)}
+      <a class="btn" href={searchUrl({ query: "", category: EBAY_CATEGORIES.romanImperial, sort: "newly-listed", cid: customId("for-sale", "all-imperial") })} rel="sponsored nofollow noopener" target="_blank">All Roman Imperial coins →</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Shop by emperor</h2>
+    <div class="grid">
+      {rulersChrono.map((r) => (
+        <a class="card" href={searchUrl({ query: r.ebayQuery, cid: customId("for-sale", r.slug) })} rel="sponsored nofollow noopener" target="_blank">
+          <h3>{r.name}</h3>
+          <span class="meta">Search “{r.ebayQuery}” on eBay →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Listings group="general" query="roman coin" page="for-sale" heading="Top listings right now" limit={24} />
+    <Listings group="general:certified" query="ngc roman coin" page="for-sale-certified" heading="Certified Roman coins (NGC)" limit={8} />
+  </div>
+</Base>

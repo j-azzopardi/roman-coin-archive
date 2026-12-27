@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { sources } from "../../lib/data.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Sources", url: "/sources/" }];
+const groups = ["catalogue", "database", "museum-record", "article", "wikipedia"];
+const label = { catalogue: "Catalogues", database: "Databases", "museum-record": "Museum records", article: "Articles", wikipedia: "Encyclopedia" };
+---
+<Base title="Sources" description="Every catalogue, database, museum record and article cited on the Roman Coin Archive." breadcrumbs={crumbs}>
+  <section class="wrap hero narrow"><p class="eyebrow">Sources</p><h1>Sources</h1><p class="lede">Everything cited across the site, grouped by type.</p></section>
+  <section class="wrap section narrow">
+    {groups.map((g) => {
+      const list = sources.filter((s) => s.kind === g);
+      return list.length > 0 && (
+        <>
+          <h2>{label[g]}</h2>
+          <ul class="sources">
+            {list.map((s) => <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : <cite>{s.title}</cite>}{s.author && <>, {s.author}</>}{s.publisher && <span class="muted"> — {s.publisher}</span>}{s.year && <span class="muted"> ({s.year})</span>}</li>)}
+          </ul>
+        </>
+      );
+    })}
+  </section>
+</Base>

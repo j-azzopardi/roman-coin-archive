@@ -1,0 +1,57 @@
+---
+// Live eBay listings for a group, each linked through the EPN affiliate URL.
+// Falls back to an affiliate search link when no listings have been fetched.
+import { listingsFor, listings, fmtMoney } from "../lib/data.mjs";
+import { itemUrl, searchUrl, customId } from "../lib/ebay.mjs";
+
+interface Props {
+  group: string;          // "ruler:nero", "type:rrc-508-3", "denom:aureus", "general"
+  query: string;          // eBay search used for the "see all" link
+  page: string;           // page id for EPN customid tracking
+  limit?: number;
+  sort?: "price-desc" | "price-asc" | "ending";
+  heading?: string;
+}
+const { group, query, page, limit = 12, sort = "price-desc", heading } = Astro.props;
+const items = listingsFor(group, { limit, sort });
+const total = listingsFor(group, { limit: 0 }).length;
+const all = searchUrl({ query, cid: customId(page, "see-all") });
+const fetched = listings.fetchedAt ? new Date(listings.fetchedAt) : null;
+---
+<section class="section">
+  {heading && <h2>{heading}</h2>}
+  {items.length > 0 ? (
+    <>
+      <div class="listings">
+        {items.map((it) => (
+          <a class="listing" href={itemUrl(it, customId(page, "item"))} rel="sponsored nofollow noopener" target="_blank">
+            <div class="ph">
+              {it.image && <img src={it.image} alt={it.title} loading="lazy" decoding="async" width="300" height="300" referrerpolicy="no-referrer" />}
+            </div>
+            <div class="body">
+              <span class="t">{it.title}</span>
+              <span class="p">{fmtMoney(it.price, it.currency)}{it.options.includes("AUCTION") && <small class="muted"> · {it.bids ?? 0} bids</small>}</span>
+              <span class="s">{it.seller}{it.feedbackPct != null && ` · ${it.feedbackPct}% positive`}{it.country && ` · ${it.country}`}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="btn-row">
+        <a class="btn" href={all} rel="sponsored nofollow noopener" target="_blank">See all {total > limit ? `${total}+ ` : ""}on eBay →</a>
+      </div>
+      <p class="disclosure">
+        Live listings from eBay{fetched && `, prices as of ${fetched.toUTCString().replace(" GMT", " UTC")}`}. Prices and availability may have changed.
+        We earn a commission if you buy through these links. We do not check individual sellers or coins: read our <a href="/roman/guides/spot-fake-roman-coins/">fake-spotting guide</a> first.
+      </p>
+    </>
+  ) : (
+    <div class="notice">
+      <p><strong>Browse current listings on eBay.</strong> See what is for sale right now, from affordable bronzes to rare silver and gold.</p>
+      <div class="btn-row">
+        <a class="btn" href={all} rel="sponsored nofollow noopener" target="_blank">Search eBay: “{query}” →</a>
+        <a class="btn ghost" href={searchUrl({ query, sort: "newly-listed", cid: customId(page, "newest") })} rel="sponsored nofollow noopener" target="_blank">Newly listed</a>
+      </div>
+      <p class="disclosure">Affiliate link: we may earn a commission at no extra cost to you.</p>
+    </div>
+  )}
+</section>

@@ -1,0 +1,20 @@
+---
+// Asking-price spread from live eBay listings. Labelled honestly as asking prices.
+import { listingsFor, priceStats, fmtMoney } from "../lib/data.mjs";
+interface Props { group: string; label: string }
+const { group, label } = Astro.props;
+const s = priceStats(listingsFor(group, { limit: 0 }));
+---
+{s ? (
+  <div>
+    <div class="price-band">
+      <div><b>{fmtMoney(s.min, s.currency)}</b><span>Lowest asking</span></div>
+      <div><b>{fmtMoney(s.p25, s.currency)}–{fmtMoney(s.p75, s.currency)}</b><span>Middle half of listings</span></div>
+      <div><b>{fmtMoney(s.median, s.currency)}</b><span>Median asking</span></div>
+      <div><b>{fmtMoney(s.max, s.currency)}</b><span>Highest asking</span></div>
+    </div>
+    <p class="small muted">Asking prices from {s.count} current eBay listings for {label}. Asking prices are not sale prices, and condition, rarity and authenticity vary widely.</p>
+  </div>
+) : (
+  <p class="muted">Not enough current listings to show a price range for {label}. Prices depend mostly on metal, condition and rarity: see <a href="/roman/value/">what Roman coins are worth</a>.</p>
+)}

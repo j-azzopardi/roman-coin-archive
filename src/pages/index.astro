@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Listings from "../components/Listings.astro";
+import { SITE } from "../config.mjs";
+import { twelveCaesars, coinTypes, rulerMap, typeUrl, fmtReign, stats, denominations } from "../lib/data.mjs";
+
+const famous = coinTypes.filter((t) => t.tags.includes("famous"));
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: Astro.site?.toString(),
+    potentialAction: { "@type": "SearchAction", target: `${Astro.site}roman/emperors/?q={search_term_string}`, "query-input": "required name=search_term_string" } },
+  { "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: Astro.site?.toString() },
+];
+---
+<Base title={`${SITE.name}: Roman coins, values and where to buy`} description="A sourced guide to Roman coins: every emperor's coinage, famous coins like the EID MAR denarius, current market prices and live listings to buy." jsonld={jsonld}>
+  <section class="wrap hero">
+    <p class="eyebrow">Ancient Rome, 211 BC – AD 491</p>
+    <h1>Roman coins, from the coins of Caesar to the gold of Constantine</h1>
+    <p class="lede">The stories behind Roman coins, what they are worth today and where to buy them. Every fact links to its source; anything we cannot confirm stays blank.</p>
+    <div class="btn-row">
+      <a class="btn" href="/roman/">Start with Roman coins</a>
+      <a class="btn ghost" href="/roman/value/">What is my Roman coin worth?</a>
+    </div>
+    <ul class="stats">
+      <li><b>{stats.rulers}</b><span>rulers</span></li>
+      <li><b>{stats.types}</b><span>coin types documented</span></li>
+      {stats.listings > 0 && <li><b>{stats.listings.toLocaleString("en-US")}</b><span>live eBay listings tracked</span></li>}
+      <li><b>{stats.sources}</b><span>sources cited</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>The Twelve Caesars</h2>
+    <p class="muted">The rulers in Suetonius' biographies, and the most popular set for collectors of Roman coins.</p>
+    <div class="grid">
+      {twelveCaesars.map((r) => (
+        <a class="card" href={`/roman/${r.slug}/`}>
+          <span class="num">{String(r.twelveCaesars).padStart(2, "0")}</span>
+          <h3>{r.name}</h3>
+          <span class="meta">{fmtReign(r)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Famous Roman coins</h2>
+      <div class="grid grid-wide">
+        {famous.map((t) => (
+          <a class="card" href={typeUrl(t)}>
+            <span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span>
+            <h3>{t.title}</h3>
+            <span class="meta">{t.significance}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Browse by coin</h2>
+    <div class="grid">
+      {denominations.map((d) => (
+        <a class="card" href={`/roman/denominations/${d.slug}/`}>
+          <h3>{d.name}</h3>
+          <span class="meta">{d.metal} · {d.relation}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Listings group="general" query="roman coin" page="home" limit={12} heading="Roman coins for sale now" />
+  </div>
+</Base>

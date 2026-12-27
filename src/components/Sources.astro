@@ -1,0 +1,19 @@
+---
+import { sourceMap } from "../lib/data.mjs";
+interface Props { ids: string[] }
+const list = [...new Set(Astro.props.ids)].map((id) => sourceMap[id]).filter(Boolean);
+---
+{list.length > 0 && (
+  <section class="section">
+    <h2>Sources</h2>
+    <ol class="sources">
+      {list.map((s) => (
+        <li>
+          {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : <cite>{s.title}</cite>}
+          {s.author && <>, {s.author}</>}{s.publisher && <span class="muted"> — {s.publisher}</span>}{s.year && <span class="muted"> ({s.year})</span>}
+        </li>
+      ))}
+    </ol>
+    <p class="small muted">Spotted a mistake? <a href="/about/#corrections">Send a correction with a source</a>.</p>
+  </section>
+)}

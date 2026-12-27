@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Affiliate disclosure", url: "/affiliate-disclosure/" }];
+---
+<Base title="Affiliate disclosure" description="How the Roman Coin Archive earns money through the eBay Partner Network." breadcrumbs={crumbs}>
+  <section class="wrap hero narrow"><h1>Affiliate disclosure</h1></section>
+  <section class="wrap section narrow prose">
+    <p>As an eBay Partner, we may be compensated if you make a purchase through links on this site. Links to eBay listings and searches are affiliate links. If you click one and then buy, eBay may pay us a commission. You pay the same price.</p>
+    <p>Affiliate links are marked with <code>rel="sponsored"</code> for search engines. Commissions never influence the facts on our pages, which come from cited sources.</p>
+    <p>We do not sell coins, and we cannot check individual listings or sellers. Listing data (titles, prices, images) comes from eBay and may have changed since our last update. Always check the listing on eBay before buying.</p>
+  </section>
+</Base>

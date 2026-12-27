@@ -1,0 +1,104 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Listings from "../../../components/Listings.astro";
+import Sources from "../../../components/Sources.astro";
+import PriceBand from "../../../components/PriceBand.astro";
+import { coinTypes, rulerMap, denomMap, typesForRuler, typeUrl } from "../../../lib/data.mjs";
+import { searchUrl, customId } from "../../../lib/ebay.mjs";
+
+export function getStaticPaths() {
+  return coinTypes.map((t) => ({ params: { ruler: t.ruler, type: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const r = rulerMap[t.ruler];
+const denom = denomMap[t.denomination];
+const more = typesForRuler(r.slug).filter((x) => x.id !== t.id);
+const refs = t.references.map((x) => `${x.catalogue} ${x.number}`).join(", ");
+const page = `type-${t.id}`;
+const crumbs = [
+  { name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" },
+  { name: r.name, url: `/roman/${r.slug}/` }, { name: t.title, url: typeUrl(t) },
+];
+const title = `${t.seoTitle ?? t.title}: value and history`;
+const description = `${t.title} (${refs}), ${t.date}: history, legends, fake warnings and current prices. ${t.significance ?? ""}`;
+const jsonld = {
+  "@context": "https://schema.org", "@type": "CreativeWork",
+  name: t.title, alternateName: t.popularName ?? undefined,
+  about: { "@type": "Thing", name: `${denom?.name ?? "Coin"} of ${r.name}` },
+  temporalCoverage: t.date, description: t.significance,
+  identifier: t.references.map((x) => `${x.catalogue} ${x.number}`),
+};
+---
+<Base {title} {description} breadcrumbs={crumbs} jsonld={jsonld} type="article">
+  <section class="wrap hero">
+    <p class="eyebrow"><a href={`/roman/${r.slug}/`}>{r.name}</a> · {denom?.name} · {t.date}</p>
+    <h1>{t.title}</h1>
+    {t.popularName && <p class="lede">Also known as the <strong>{t.popularName}</strong>.</p>}
+    <ul class="tags">
+      {t.tags.map((g) => <li class="tag">{g.replace(/-/g, " ")}</li>)}
+      {t.fakeRisk && <li class="tag warn">Fake risk: {t.fakeRisk}</li>}
+    </ul>
+  </section>
+
+  <section class="wrap two-col">
+    <div>
+      <h2 style="margin-top:0">The story</h2>
+      <p>{t.story}</p>
+      {t.significance && <><h3>Why collectors want it</h3><p>{t.significance}</p></>}
+      {t.records && <><h3>Notable sales</h3><p>{t.records}</p></>}
+    </div>
+    <table class="facts">
+      <tbody>
+        <tr><th>Issued by</th><td><a href={`/roman/${r.slug}/`}>{r.name}</a></td></tr>
+        <tr><th>Date</th><td>{t.date}</td></tr>
+        <tr><th>Denomination</th><td>{denom ? <a href={`/roman/denominations/${denom.slug}/`}>{denom.name}</a> : "—"} {denom && <span class="muted">({denom.metal.toLowerCase()})</span>}</td></tr>
+        <tr><th>Mint</th><td>{t.mint ?? "—"}</td></tr>
+        <tr><th>Reference</th><td>{t.references.map((x) => x.url ? <a href={x.url} rel="noopener" target="_blank">{x.catalogue} {x.number}</a> : <span>{x.catalogue} {x.number}</span>)}</td></tr>
+        <tr><th>Fake risk</th><td>{t.fakeRisk ?? "—"}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap section">
+    <h2>Obverse and reverse</h2>
+    <div class="grid grid-wide">
+      {[["Obverse (front)", t.obverse], ["Reverse (back)", t.reverse]].map(([label, s]) => (
+        <div class="card">
+          <span class="num">{label}</span>
+          <p class="legend" style="margin:0">{s.legend ?? "No legend"}</p>
+          {s.translation && <p class="meta" style="margin:0">“{s.translation}”</p>}
+          <p style="margin:0">{s.description ?? "—"}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>What is a {t.title} worth?</h2>
+    <PriceBand group={`type:${t.id}`} label={`the ${t.title}`} />
+  </section>
+
+  <section class="wrap section narrow">
+    <h2>Spotting a fake {t.popularName ?? t.title}</h2>
+    <p>{t.fakeNotes}</p>
+    <p><a href="/roman/guides/spot-fake-roman-coins/">Read the full guide to spotting fake Roman coins →</a></p>
+  </section>
+
+  <div class="wrap">
+    <Listings group={`type:${t.id}`} query={t.ebayQuery} page={page} heading={`${t.title} for sale`} limit={12} />
+    <div class="btn-row">
+      <a class="btn ghost" href={searchUrl({ query: `${r.name} ${denom?.name ?? ""}`.trim(), cid: customId(page, "ruler-denom") })} rel="sponsored nofollow noopener" target="_blank">All {r.name} {denom?.name?.toLowerCase()} listings</a>
+    </div>
+  </div>
+
+  {more.length > 0 && (
+    <section class="wrap section">
+      <h2>More {r.name} coins</h2>
+      <div class="grid grid-wide">
+        {more.map((x) => <a class="card" href={typeUrl(x)}><span class="num">{x.date}</span><h3>{x.title}</h3></a>)}
+      </div>
+    </section>
+  )}
+
+  <div class="wrap"><Sources ids={t.sources} /></div>
+</Base>

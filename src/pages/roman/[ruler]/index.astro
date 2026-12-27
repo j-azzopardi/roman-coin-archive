@@ -1,0 +1,102 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Listings from "../../../components/Listings.astro";
+import Sources from "../../../components/Sources.astro";
+import PriceBand from "../../../components/PriceBand.astro";
+import { rulers, rulersChrono, dynastyMap, typesForRuler, typeUrl, fmtReign, fmtYear, sourceMap } from "../../../lib/data.mjs";
+import { searchUrl, customId } from "../../../lib/ebay.mjs";
+
+export function getStaticPaths() {
+  return rulers.map((r) => ({ params: { ruler: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const dyn = r.dynasty ? dynastyMap[r.dynasty] : null;
+const types = typesForRuler(r.slug);
+const i = rulersChrono.findIndex((x) => x.slug === r.slug);
+const prev = rulersChrono[i - 1];
+const next = rulersChrono[i + 1];
+const page = `ruler-${r.slug}`;
+const crumbs = [
+  { name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" },
+  { name: "Emperors", url: "/roman/emperors/" }, { name: r.name, url: `/roman/${r.slug}/` },
+];
+const title = `${r.name} coins: history, value and where to buy`;
+const description = `${r.name} coins (${fmtReign(r)}): the coins struck under ${r.name}, how to read their legends, what they sell for today and live listings to buy.`;
+const jsonld = {
+  "@context": "https://schema.org", "@type": "Person", name: r.fullName, alternateName: r.name,
+  description: r.bio, jobTitle: r.role,
+  sameAs: r.sources.filter((s) => s.startsWith("wiki-")).map((s) => sourceMap[s]?.url).filter(Boolean).slice(0, 1),
+};
+const shopLinks = [
+  { label: `${r.name} silver`, q: `${r.name} denarius` },
+  { label: `${r.name} bronze`, q: `${r.name} sestertius` },
+  { label: `${r.name} gold`, q: `${r.name} aureus` },
+  { label: "Certified (NGC)", q: `${r.name} NGC` },
+];
+---
+<Base {title} {description} breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero">
+    <p class="eyebrow">{r.role}{dyn && <> · <a href={`/roman/dynasties/${dyn.slug}/`}>{dyn.name}</a></>}{r.twelveCaesars && <> · Twelve Caesars no. {r.twelveCaesars}</>}</p>
+    <h1>{r.name} coins</h1>
+    <p class="lede">{r.collecting}</p>
+  </section>
+
+  <section class="wrap two-col">
+    <div>
+      <h2 style="margin-top:0">Who was {r.name}?</h2>
+      <p>{r.bio}</p>
+
+      <h2>How {r.name}'s name appears on coins</h2>
+      <p>Roman coin legends are heavily abbreviated. Look for these forms around the portrait:</p>
+      <ul class="tags">{r.legends.map((l) => <li class="tag legend">{l}</li>)}</ul>
+      <p class="small muted">Not sure what you have? The <a href="https://numismatics.org/ocre/" rel="noopener" target="_blank">OCRE database</a> lets you search Roman imperial coins by legend.</p>
+    </div>
+    <table class="facts">
+      <tbody>
+        <tr><th>Full name</th><td>{r.fullName}</td></tr>
+        <tr><th>{r.role === "Emperor" ? "Reign" : "Coins struck"}</th><td>{fmtReign(r)}</td></tr>
+        <tr><th>Born</th><td>{fmtYear(r.born)}</td></tr>
+        <tr><th>Died</th><td>{fmtYear(r.died)}</td></tr>
+        {dyn && <tr><th>Dynasty</th><td><a href={`/roman/dynasties/${dyn.slug}/`}>{dyn.name}</a></td></tr>}
+        <tr><th>Documented types</th><td>{types.length || "—"}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  {types.length > 0 && (
+    <section class="wrap section">
+      <h2>Notable {r.name} coins</h2>
+      <div class="grid grid-wide">
+        {types.map((t) => (
+          <a class="card" href={typeUrl(t)}>
+            <span class="num">{t.denomination.toUpperCase()} · {t.date}</span>
+            <h3>{t.title}</h3>
+            <span class="meta">{t.significance}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <h2>What are {r.name} coins worth?</h2>
+    <PriceBand group={`ruler:${r.slug}`} label={`${r.name} coins`} />
+    <p>Shop by metal:</p>
+    <div class="btn-row">
+      {shopLinks.map((s) => (
+        <a class="btn ghost" href={searchUrl({ query: s.q, cid: customId(page, "metal") })} rel="sponsored nofollow noopener" target="_blank">{s.label}</a>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <Listings group={`ruler:${r.slug}`} query={r.ebayQuery} page={page} heading={`${r.name} coins for sale`} limit={16} />
+  </div>
+
+  <nav class="wrap section btn-row" aria-label="Neighbouring rulers">
+    {prev && <a class="btn ghost" href={`/roman/${prev.slug}/`}>← {prev.name}</a>}
+    {next && <a class="btn ghost" href={`/roman/${next.slug}/`}>{next.name} →</a>}
+  </nav>
+
+  <div class="wrap"><Sources ids={r.sources} /></div>
+</Base>

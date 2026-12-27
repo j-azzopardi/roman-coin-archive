@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "aureus",
+    "name": "Aureus",
+    "metal": "Gold",
+    "summary": "The standard gold coin of Rome from the late Republic until Constantine replaced it with the solidus. Under Augustus 25 denarii made one aureus.",
+    "relation": "1 aureus = 25 denarii",
+    "ebayQuery": "roman aureus",
+    "sources": [
+      "wiki-aureus",
+      "wiki-roman-currency"
+    ],
+    "match": [
+      "aureus"
+    ]
+  },
+  {
+    "slug": "denarius",
+    "name": "Denarius",
+    "metal": "Silver",
+    "summary": "The main Roman silver coin, introduced around 211 BC during the Second Punic War. Its silver content fell over time, especially from the reign of Nero onwards, until it was effectively replaced by the antoninianus in the 3rd century.",
+    "relation": "1 denarius = 4 sestertii = 16 asses",
+    "ebayQuery": "roman denarius",
+    "sources": [
+      "wiki-denarius",
+      "wiki-roman-currency"
+    ],
+    "match": [
+      "denarius"
+    ]
+  },
+  {
+    "slug": "quinarius",
+    "name": "Quinarius",
+    "metal": "Silver",
+    "summary": "A small silver coin worth half a denarius. It was struck only occasionally, so quinarii are much scarcer than denarii.",
+    "relation": "1 quinarius = 1/2 denarius",
+    "ebayQuery": "roman quinarius",
+    "sources": [
+      "wiki-quinarius"
+    ],
+    "match": [
+      "quinarius"
+    ]
+  },
+  {
+    "slug": "sestertius",
+    "name": "Sestertius",
+    "metal": "Orichalcum (brass)",
+    "summary": "In the imperial period a large brass coin worth a quarter of a denarius. Its size gave engravers room for detailed portraits and reverse scenes, which makes it popular with collectors.",
+    "relation": "1 sestertius = 4 asses",
+    "ebayQuery": "roman sestertius",
+    "sources": [
+      "wiki-sestertius",
+      "wiki-roman-currency"
+    ],
+    "match": [
+      "sestertius"
+    ]
+  },
+  {
+    "slug": "dupondius",
+    "name": "Dupondius",
+    "metal": "Orichalcum (brass)",
+    "summary": "A brass coin worth two asses. From Nero onwards the emperor usually wears a radiate crown on the dupondius, which helps tell it apart from the similar-sized as.",
+    "relation": "1 dupondius = 2 asses",
+    "ebayQuery": "roman dupondius",
+    "sources": [
+      "wiki-dupondius"
+    ],
+    "match": [
+      "dupondius"
+    ]
+  },
+  {
+    "slug": "as",
+    "name": "As",
+    "metal": "Copper",
+    "summary": "The basic copper coin of the imperial system and the everyday small change of the empire.",
+    "relation": "16 asses = 1 denarius",
+    "ebayQuery": "roman as coin",
+    "sources": [
+      "wiki-as",
+      "wiki-roman-currency"
+    ],
+    "match": [
+      "as coin",
+      "ae as",
+      "roman as",
+      "bronze as",
+      "copper as"
+    ]
+  },
+  {
+    "slug": "antoninianus",
+    "name": "Antoninianus",
+    "metal": "Silver, later billon",
+    "summary": "Introduced under Caracalla in AD 215, probably valued at two denarii and shown with a radiate crown. Its silver content collapsed during the crisis of the 3rd century.",
+    "relation": "Probably 1 antoninianus = 2 denarii",
+    "ebayQuery": "roman antoninianus",
+    "sources": [
+      "wiki-antoninianus"
+    ],
+    "match": [
+      "antoninianus"
+    ]
+  },
+  {
+    "slug": "solidus",
+    "name": "Solidus",
+    "metal": "Gold",
+    "summary": "Gold coin introduced by Constantine the Great, struck at 72 to the Roman pound. It stayed stable for centuries and continued as the main gold coin of the Byzantine Empire.",
+    "relation": "72 solidi = 1 Roman pound of gold",
+    "ebayQuery": "roman solidus gold",
+    "sources": [
+      "wiki-solidus"
+    ],
+    "match": [
+      "solidus"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { dynasties, rulersForDynasty, fmtReign } from "../../../lib/data.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Dynasties", url: "/roman/dynasties/" }];
+---
+<Base title="Roman dynasties and their coins" description="Roman coins by dynasty: the Late Republic, Julio-Claudians, the Year of the Four Emperors, the Flavians, the Nerva–Antonines and the Constantinian dynasty." breadcrumbs={crumbs}>
+  <section class="wrap hero">
+    <p class="eyebrow">Dynasties</p>
+    <h1>Roman coins by dynasty</h1>
+  </section>
+  <section class="wrap section">
+    <div class="grid grid-wide">
+      {dynasties.map((d) => (
+        <a class="card" href={`/roman/dynasties/${d.slug}/`}>
+          <span class="num">{fmtReign(d)}</span>
+          <h3>{d.name}</h3>
+          <span class="meta">{rulersForDynasty(d.slug).map((r) => r.name).join(" · ")}</span>
+          <span>{d.summary}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

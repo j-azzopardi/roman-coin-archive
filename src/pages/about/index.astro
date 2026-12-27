@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../config.mjs";
+import { stats } from "../../lib/data.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "About", url: "/about/" }];
+---
+<Base title="About the Roman Coin Archive" description="How the Roman Coin Archive works: sourced facts, honest prices from live market data, and how the site is funded." breadcrumbs={crumbs}>
+  <section class="wrap hero narrow">
+    <p class="eyebrow">About</p>
+    <h1>About the archive</h1>
+    <p class="lede">{SITE.name} is an independent guide to Roman coins: who struck them, what they show, what they cost today and where to buy them.</p>
+  </section>
+  <section class="wrap section narrow prose">
+    <h2>The accuracy rule</h2>
+    <p>Every fact on a page links to a source we have read: a catalogue, a museum record, a scholarly database or a reputable publication. Anything we cannot confirm is left blank rather than guessed. Catalogue references link to the free OCRE and CRRO databases of the American Numismatic Society so you can check them yourself.</p>
+    <h2>Prices</h2>
+    <p>Price figures come from current eBay listings and are labelled as asking prices. We never type in a value by hand. Asking prices are not sale prices, and condition varies, so treat them as a rough guide.</p>
+    <h2>How the site is funded</h2>
+    <p>We are a member of the eBay Partner Network. When you click a listing and buy, eBay may pay us a commission, at no extra cost to you. This never affects what we write about a coin. See the <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <h2>In numbers</h2>
+    <p>{stats.rulers} rulers, {stats.types} documented coin types, {stats.sources} sources and {stats.listings.toLocaleString("en-US")} live listings tracked.</p>
+    <h2 id="corrections">Corrections</h2>
+    <p>Spotted a mistake or a missing coin? Please email us with the page address and a link to your source. We correct errors promptly.</p>
+  </section>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import Sources from "../../../../components/Sources.astro";
+import { coinTypes, typeUrl } from "../../../../lib/data.mjs";
+
+const risky = coinTypes.filter((t) => ["high", "very high"].includes(t.fakeRisk));
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Guides", url: "/roman/guides/" }, { name: "Spot a fake", url: "/roman/guides/spot-fake-roman-coins/" }];
+const steps = [
+  ["Check the weight and size", "Every Roman type has a known range of weights. Catalogue databases such as OCRE and CRRO record the weights of real specimens: a coin far outside that range, especially one too light, is a warning sign. Size alone is less useful, because ancient blanks varied."],
+  ["Look for signs of casting", "Most cheap fakes are cast in moulds made from a real coin. Casting leaves soft, mushy details, tiny bubbles or pits on the surface, and often a seam or filed line around the edge. Real Roman coins were struck between dies, which gives crisp lettering and a flow of metal at the edge."],
+  ["Compare the style", "Forgers struggle to copy Roman lettering and portraits. Compare letter shapes and the portrait with documented examples. An unusual letter is a reason for suspicion, not proof."],
+  ["Beware of identical coins", "Because every Roman coin was struck by hand, two coins are almost never identical in centring, strike and flan shape. If you see the same coin offered several times, it is a copy."],
+  ["Judge the seller, not just the coin", "Coins sold near tourist sites and by sellers without a return policy or authenticity guarantee are the riskiest. For expensive coins, buy from specialist dealers and auction houses, or coins certified by NGC."],
+];
+const jsonld = {
+  "@context": "https://schema.org", "@type": "HowTo", name: "How to spot fake Roman coins",
+  step: steps.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text })),
+};
+---
+<Base title="How to spot fake Roman coins: 5 checks before you buy" description="How to tell a real Roman coin from a fake: weight, casting marks, style, duplicate coins and seller checks, plus the Roman coin types most often faked." breadcrumbs={crumbs} jsonld={jsonld} type="article">
+  <section class="wrap hero">
+    <p class="eyebrow">Guide</p>
+    <h1>How to spot fake Roman coins</h1>
+    <p class="lede">Fakes of Roman coins range from crude tourist souvenirs to careful modern forgeries. These five checks catch most of them; for anything expensive, rely on a specialist.</p>
+  </section>
+  <section class="wrap section narrow prose">
+    {steps.map(([h, p], i) => (<><h2>{i + 1}. {h}</h2><p>{p}</p></>))}
+    <h2>The most faked Roman coins</h2>
+    <p>Forgers target famous and expensive types. Take extra care with:</p>
+    <ul>
+      {risky.map((t) => <li><a href={typeUrl(t)}>{t.title}</a> — fake risk {t.fakeRisk}</li>)}
+      <li>Any gold aureus or solidus offered cheaply</li>
+    </ul>
+    <h2>Still not sure?</h2>
+    <p>Grading services such as NGC authenticate ancient coins and seal them in a holder. Specialist dealers usually give a lifetime guarantee of authenticity. Both are worth paying for on valuable coins.</p>
+  </section>
+  <div class="wrap"><Sources ids={["coinsweekly-forgeries", "ocre", "crro", "ans-ocre-identify"]} /></div>
+</Base>

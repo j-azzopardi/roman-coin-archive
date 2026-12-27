@@ -1,0 +1,19 @@
+---
+import Base from "../../../layouts/Base.astro";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Guides", url: "/roman/guides/" }];
+const guides = [
+  { href: "/roman/guides/spot-fake-roman-coins/", t: "How to spot fake Roman coins", d: "Five checks that catch most fakes." },
+  { href: "/roman/guides/buying-roman-coins/", t: "Buying Roman coins", d: "What each budget buys and where to buy safely." },
+  { href: "/roman/guides/how-to-read-roman-coins/", t: "How to read Roman coins", d: "Legends and abbreviations explained." },
+  { href: "/roman/value/", t: "What are Roman coins worth?", d: "Price ranges by emperor and denomination." },
+  { href: "/roman/twelve-caesars/", t: "Collecting the Twelve Caesars", d: "The classic set, and the hard coins in it." },
+];
+---
+<Base title="Roman coin guides" description="Guides for Roman coin collectors: spotting fakes, buying safely, reading legends, valuing coins and collecting the Twelve Caesars." breadcrumbs={crumbs}>
+  <section class="wrap hero"><p class="eyebrow">Guides</p><h1>Roman coin guides</h1></section>
+  <section class="wrap section">
+    <div class="grid grid-wide">
+      {guides.map((g) => <a class="card" href={g.href}><h3>{g.t}</h3><span class="meta">{g.d}</span></a>)}
+    </div>
+  </section>
+</Base>

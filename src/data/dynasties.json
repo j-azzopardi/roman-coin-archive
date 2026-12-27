@@ -1,0 +1,8 @@
+[
+  { "slug": "late-republic", "name": "Late Republic", "from": -133, "to": -27, "summary": "The last century of the Roman Republic, ending in civil wars between Caesar, Pompey, the assassins of Caesar, Mark Antony and Octavian. Moneyers and generals put living portraits on coins for the first time in this period.", "sources": ["wiki-late-republic", "wiki-roman-currency"] },
+  { "slug": "julio-claudian", "name": "Julio-Claudian dynasty", "from": -27, "to": 68, "summary": "The first imperial dynasty: Augustus, Tiberius, Caligula, Claudius and Nero. It ended with Nero's suicide in AD 68.", "sources": ["wiki-julio-claudian"] },
+  { "slug": "four-emperors", "name": "Year of the Four Emperors", "from": 68, "to": 69, "summary": "After Nero's death, Galba, Otho, Vitellius and Vespasian claimed the throne in quick succession. The short reigns make their coins scarcer than those of longer-lived emperors.", "sources": ["wiki-four-emperors"] },
+  { "slug": "flavian", "name": "Flavian dynasty", "from": 69, "to": 96, "summary": "Vespasian and his sons Titus and Domitian. The Flavians built the Colosseum and struck coins celebrating the capture of Judaea.", "sources": ["wiki-flavian"] },
+  { "slug": "nerva-antonine", "name": "Nerva–Antonine dynasty", "from": 96, "to": 192, "summary": "Nerva, Trajan, Hadrian, Antoninus Pius, Marcus Aurelius, Lucius Verus and Commodus: the period often described as the height of the empire.", "sources": ["wiki-nerva-antonine"] },
+  { "slug": "constantinian", "name": "Constantinian dynasty", "from": 305, "to": 363, "summary": "Constantius I, Constantine the Great and his successors. Constantine introduced the gold solidus and moved the capital to Constantinople.", "sources": ["wiki-constantinian", "wiki-solidus"] }
+]

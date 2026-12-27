@@ -1,0 +1,141 @@
+---
+import { SITE } from "../config.mjs";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: string;
+  jsonld?: object | object[];
+  breadcrumbs?: { name: string; url: string }[];
+  noindex?: boolean;
+}
+const { title, image, type = "website", jsonld, breadcrumbs, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// Keep titles inside what search results display (~60–65 chars).
+const withBrand = `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || withBrand.length > 65 ? title : withBrand;
+// Trim descriptions to ~155 chars at a word boundary.
+const clip = (s: string, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:.\s]+$/, "") + "…");
+const description = clip(Astro.props.description);
+const ogImage = image ? new URL(image, Astro.site).toString() : null;
+
+const graph: object[] = [];
+if (breadcrumbs?.length) {
+  graph.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((b, i) => ({
+      "@type": "ListItem", position: i + 1, name: b.name, item: new URL(b.url, Astro.site).toString(),
+    })),
+  });
+}
+if (jsonld) graph.push(...(Array.isArray(jsonld) ? jsonld : [jsonld]));
+
+const nav = [
+  { href: "/roman/emperors/", label: "Emperors" },
+  { href: "/roman/twelve-caesars/", label: "Twelve Caesars" },
+  { href: "/roman/denominations/", label: "Coins" },
+  { href: "/roman/value/", label: "Values" },
+  { href: "/roman/for-sale/", label: "For sale" },
+  { href: "/roman/guides/", label: "Guides" },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f6f1e7" />
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span class="brand-name">Roman Coin <em>Archive</em></span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    {breadcrumbs && breadcrumbs.length > 1 && (
+      <nav class="wrap crumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map((b, i) => (
+            <li>{i < breadcrumbs.length - 1 ? <a href={b.url}>{b.name}</a> : <span aria-current="page">{b.name}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="brand-name">Roman Coin <em>Archive</em></p>
+          <p class="muted">{SITE.tagline}</p>
+          <p class="muted small">Every fact on this site links to its source. Anything we cannot confirm is left blank.</p>
+        </div>
+        <div>
+          <h2 class="footer-h">Browse</h2>
+          <ul>
+            <li><a href="/roman/">Roman coins</a></li>
+            <li><a href="/roman/emperors/">All emperors</a></li>
+            <li><a href="/roman/twelve-caesars/">Twelve Caesars</a></li>
+            <li><a href="/roman/dynasties/">Dynasties</a></li>
+            <li><a href="/roman/denominations/">Denominations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Buy and value</h2>
+          <ul>
+            <li><a href="/roman/value/">What are Roman coins worth?</a></li>
+            <li><a href="/roman/for-sale/">Roman coins for sale</a></li>
+            <li><a href="/roman/guides/spot-fake-roman-coins/">Spot a fake</a></li>
+            <li><a href="/roman/guides/buying-roman-coins/">Buying guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">About</h2>
+          <ul>
+            <li><a href="/about/">About the archive</a></li>
+            <li><a href="/sources/">Sources</a></li>
+            <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap small muted footer-legal">
+        <p>As an eBay Partner, we may be compensated if you make a purchase through links on this site, at no extra cost to you. We do not sell coins and cannot vouch for individual sellers.</p>
+        <p>© {new Date().getFullYear()} {SITE.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

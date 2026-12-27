@@ -1,0 +1,335 @@
+[
+  {
+    "id": "rrc-508-3",
+    "slug": "eid-mar-denarius",
+    "ruler": "brutus",
+    "title": "Brutus EID MAR denarius",
+    "popularName": "Ides of March coin",
+    "date": "43–42 BC",
+    "denomination": "denarius",
+    "mint": "Military mint travelling with Brutus",
+    "obverse": {
+      "legend": "BRVT IMP L PLAET CEST",
+      "translation": "Brutus, Imperator; Lucius Plaetorius Cestianus (the moneyer)",
+      "description": "Bare head of Brutus"
+    },
+    "reverse": {
+      "legend": "EID MAR",
+      "translation": "Eidibus Martiis – on the Ides of March",
+      "description": "Pileus (cap of liberty) between two daggers"
+    },
+    "references": [
+      {
+        "catalogue": "RRC",
+        "number": "508/3",
+        "url": "https://numismatics.org/crro/id/rrc-508.3"
+      }
+    ],
+    "tags": [
+      "famous",
+      "rare",
+      "portrait",
+      "propaganda"
+    ],
+    "story": "Struck by a mint travelling with the army of Brutus and Cassius, probably shortly before the battle of Philippi in 42 BC, and used to pay the soldiers. The reverse openly celebrates the murder of Julius Caesar on 15 March 44 BC: the cap of liberty given to freed slaves, flanked by the two daggers. After Brutus' defeat, the victorious Octavian and Antony had the coins recalled and melted, which is why survivors are rare.",
+    "significance": "The only Roman coin to name and celebrate a political assassination. It is one of the most famous coins of the ancient world.",
+    "records": "An EID MAR denarius sold for 350,000 Swiss francs at auction in 2008. Only three gold examples are known.",
+    "fakeRisk": "very high",
+    "fakeNotes": "Because of its fame and price, this type is one of the most faked Roman coins. Treat any example offered outside a major auction house or specialist dealer, or without a documented provenance, as suspect.",
+    "ebayQuery": "eid mar brutus",
+    "sources": [
+      "fitzwilliam-eid-mar",
+      "mfa-eid-mar",
+      "wiki-ides-coin",
+      "livescience-eid-mar",
+      "crawford-1974"
+    ],
+    "match": [
+      "eid mar"
+    ],
+    "seoTitle": "Brutus EID MAR denarius"
+  },
+  {
+    "id": "rrc-443-1",
+    "slug": "elephant-denarius",
+    "ruler": "julius-caesar",
+    "title": "Julius Caesar elephant denarius",
+    "popularName": "Caesar elephant denarius",
+    "date": "49–48 BC",
+    "denomination": "denarius",
+    "mint": "Military mint travelling with Caesar",
+    "obverse": {
+      "legend": "CAESAR",
+      "translation": "Caesar",
+      "description": "Elephant trampling a serpent or dragon"
+    },
+    "reverse": {
+      "legend": null,
+      "translation": null,
+      "description": "Priestly implements: culullus, aspergillum, axe and apex (the hat of the chief priest)"
+    },
+    "references": [
+      {
+        "catalogue": "RRC",
+        "number": "443/1",
+        "url": "https://numismatics.org/crro/id/rrc-443.1"
+      }
+    ],
+    "tags": [
+      "famous",
+      "affordable"
+    ],
+    "story": "Struck early in the civil war against Pompey, after Caesar crossed the Rubicon in 49 BC. The reverse shows the tools of the pontifex maximus, Rome's chief priest, an office Caesar held. The meaning of the elephant is debated; one common reading is a pun on 'caesai', said to be a Punic or Moorish word for elephant.",
+    "significance": "Struck in large numbers to pay Caesar's army, it is the most affordable way to own a coin naming Julius Caesar.",
+    "records": null,
+    "fakeRisk": "high",
+    "fakeNotes": "One of the most commonly faked Roman types because demand is high. Check weight and style against examples in CRRO, and be wary of cast copies with soft details and pitted surfaces.",
+    "ebayQuery": "caesar elephant denarius",
+    "sources": [
+      "crro",
+      "crawford-1974",
+      "wiki-julius-caesar"
+    ],
+    "match": [
+      "elephant"
+    ],
+    "seoTitle": "Julius Caesar elephant denarius"
+  },
+  {
+    "id": "rrc-458-1",
+    "slug": "venus-aeneas-denarius",
+    "ruler": "julius-caesar",
+    "title": "Julius Caesar Venus / Aeneas denarius",
+    "popularName": null,
+    "date": "47–46 BC",
+    "denomination": "denarius",
+    "mint": "Military mint travelling with Caesar (Africa)",
+    "obverse": {
+      "legend": null,
+      "translation": null,
+      "description": "Diademed head of Venus"
+    },
+    "reverse": {
+      "legend": "CAESAR",
+      "translation": "Caesar",
+      "description": "Aeneas carrying the palladium and his father Anchises on his shoulder"
+    },
+    "references": [
+      {
+        "catalogue": "RRC",
+        "number": "458/1",
+        "url": "https://numismatics.org/crro/id/rrc-458.1"
+      }
+    ],
+    "tags": [
+      "affordable",
+      "propaganda"
+    ],
+    "story": "The Julian family claimed descent from Venus through her son Aeneas, the Trojan hero who carried his father out of burning Troy. This coin turns that family legend into propaganda, struck during Caesar's African campaign against the Pompeians.",
+    "significance": "With the elephant denarius, the most commonly found coin naming Julius Caesar.",
+    "records": null,
+    "fakeRisk": "high",
+    "fakeNotes": "Popular and widely copied. Compare with CRRO examples and buy from sellers who guarantee authenticity.",
+    "ebayQuery": "caesar aeneas denarius",
+    "sources": [
+      "crro",
+      "crawford-1974",
+      "wiki-julius-caesar"
+    ],
+    "match": [
+      "aeneas",
+      "anchises"
+    ],
+    "seoTitle": "Caesar Venus and Aeneas denarius"
+  },
+  {
+    "id": "rrc-480",
+    "slug": "dict-perpetvo-portrait-denarius",
+    "ruler": "julius-caesar",
+    "title": "Julius Caesar portrait denarius (CAESAR DICT PERPETVO)",
+    "popularName": "Caesar portrait denarius",
+    "date": "44 BC",
+    "denomination": "denarius",
+    "mint": "Rome",
+    "obverse": {
+      "legend": "CAESAR DICT PERPETVO",
+      "translation": "Caesar, dictator for life",
+      "description": "Wreathed head of Julius Caesar"
+    },
+    "reverse": {
+      "legend": null,
+      "translation": null,
+      "description": "Varies by moneyer"
+    },
+    "references": [
+      {
+        "catalogue": "RRC",
+        "number": "480 (several varieties)",
+        "url": null
+      }
+    ],
+    "tags": [
+      "famous",
+      "portrait",
+      "rare"
+    ],
+    "story": "Early in 44 BC Caesar became the first living Roman whose portrait appeared on coins struck at Rome, a break with Republican tradition. The DICT PERPETVO legend refers to his appointment as dictator for life weeks before his assassination.",
+    "significance": "Lifetime portraits of Julius Caesar are among the most desirable Roman Republican coins.",
+    "records": null,
+    "fakeRisk": "very high",
+    "fakeNotes": "Expensive and famous, so heavily faked. Buy only with a documented provenance from an established dealer or auction house.",
+    "ebayQuery": "caesar dict perpetuo denarius",
+    "sources": [
+      "crawford-1974",
+      "wiki-julius-caesar",
+      "wiki-roman-currency"
+    ],
+    "match": [
+      "dict perpet",
+      "dictator perpet"
+    ],
+    "seoTitle": "Julius Caesar portrait denarius"
+  },
+  {
+    "id": "ric-i2-aug-207",
+    "slug": "gaius-lucius-denarius",
+    "ruler": "augustus",
+    "title": "Augustus Gaius and Lucius denarius",
+    "popularName": null,
+    "date": "2 BC – AD 12",
+    "denomination": "denarius",
+    "mint": "Lugdunum (Lyon)",
+    "obverse": {
+      "legend": "CAESAR AVGVSTVS DIVI F PATER PATRIAE",
+      "translation": "Caesar Augustus, son of the deified (Caesar), father of the country",
+      "description": "Laureate head of Augustus"
+    },
+    "reverse": {
+      "legend": "C L CAESARES AVGVSTI F COS DESIG PRINC IVVENT",
+      "translation": "Gaius and Lucius Caesar, sons of Augustus, consuls designate, leaders of the youth",
+      "description": "Gaius and Lucius standing with shields and spears, with priestly implements between them"
+    },
+    "references": [
+      {
+        "catalogue": "RIC I (2nd ed.)",
+        "number": "Augustus 207",
+        "url": "https://numismatics.org/ocre/id/ric.1(2).aug.207"
+      }
+    ],
+    "tags": [
+      "affordable",
+      "twelve-caesars"
+    ],
+    "story": "Augustus' grandsons Gaius and Lucius, whom he adopted as his heirs, are shown as 'leaders of the youth'. Both died young (Lucius in AD 2, Gaius in AD 4), but the type continued to be struck for years at Lugdunum.",
+    "significance": "Struck in enormous numbers, it is the standard affordable Augustus denarius for Twelve Caesars sets.",
+    "records": null,
+    "fakeRisk": "medium",
+    "fakeNotes": "Common enough that fakes are less profitable than for rarer types, but cast copies exist. Check weight and edge for casting seams.",
+    "ebayQuery": "augustus gaius lucius denarius",
+    "sources": [
+      "ocre",
+      "ric-i-2",
+      "wiki-augustus"
+    ],
+    "match": [
+      "gaius",
+      "lucius",
+      "c l caesares"
+    ],
+    "seoTitle": "Augustus Gaius and Lucius denarius"
+  },
+  {
+    "id": "ric-i2-tib-26",
+    "slug": "tribute-penny-denarius",
+    "ruler": "tiberius",
+    "title": "Tiberius 'tribute penny' denarius",
+    "popularName": "Tribute penny",
+    "date": "AD 14–37",
+    "denomination": "denarius",
+    "mint": "Lugdunum (Lyon)",
+    "obverse": {
+      "legend": "TI CAESAR DIVI AVG F AVGVSTVS",
+      "translation": "Tiberius Caesar Augustus, son of the deified Augustus",
+      "description": "Laureate head of Tiberius"
+    },
+    "reverse": {
+      "legend": "PONTIF MAXIM",
+      "translation": "Pontifex Maximus (chief priest)",
+      "description": "Female figure, often identified as Livia, seated holding a sceptre and branch"
+    },
+    "references": [
+      {
+        "catalogue": "RIC I (2nd ed.)",
+        "number": "Tiberius 26",
+        "url": "https://numismatics.org/ocre/id/ric.1(2).tib.26"
+      }
+    ],
+    "tags": [
+      "famous",
+      "twelve-caesars"
+    ],
+    "story": "In the Gospels, Jesus is shown a denarius and asked whether it is lawful to pay tribute to Caesar ('Render unto Caesar…'). This type, the standard silver coin of Tiberius' reign, is traditionally identified as that coin.",
+    "significance": "One of the most popular Roman coins thanks to its biblical association.",
+    "records": null,
+    "fakeRisk": "high",
+    "fakeNotes": "High demand from collectors of biblical coins makes it a frequent target for forgers and for souvenir copies.",
+    "ebayQuery": "tiberius tribute penny",
+    "sources": [
+      "ocre",
+      "ric-i-2",
+      "wiki-tribute-penny"
+    ],
+    "match": [
+      "tribute penny",
+      "pontif maxim",
+      "livia"
+    ],
+    "seoTitle": "Tiberius tribute penny"
+  },
+  {
+    "id": "ric-i2-ner-60",
+    "slug": "salus-denarius",
+    "ruler": "nero",
+    "title": "Nero SALVS denarius",
+    "popularName": null,
+    "date": "c. AD 65–66",
+    "denomination": "denarius",
+    "mint": "Rome",
+    "obverse": {
+      "legend": "NERO CAESAR AVGVSTVS",
+      "translation": "Nero Caesar Augustus",
+      "description": "Laureate head of Nero"
+    },
+    "reverse": {
+      "legend": "SALVS",
+      "translation": "Salus (the goddess of safety and welfare)",
+      "description": "Salus seated holding a patera"
+    },
+    "references": [
+      {
+        "catalogue": "RIC I (2nd ed.)",
+        "number": "Nero 60",
+        "url": "https://numismatics.org/ocre/id/ric.1(2).ner.60"
+      }
+    ],
+    "tags": [
+      "twelve-caesars"
+    ],
+    "story": "Struck after Nero's coinage reform, when the denarius was made lighter. Salus, the personification of safety, may refer to Nero surviving the Pisonian conspiracy against him in AD 65.",
+    "significance": "One of the more frequently seen Nero denarii and a common choice for Twelve Caesars sets.",
+    "records": null,
+    "fakeRisk": "medium",
+    "fakeNotes": "Check portrait style and weight against OCRE examples.",
+    "ebayQuery": "nero salus denarius",
+    "sources": [
+      "ocre",
+      "ric-i-2",
+      "wiki-nero"
+    ],
+    "match": [
+      "salus",
+      "salvs"
+    ],
+    "seoTitle": "Nero SALVS denarius"
+  }
+]

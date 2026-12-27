@@ -1,0 +1,52 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import Sources from "../../../../components/Sources.astro";
+import { rulersChrono } from "../../../../lib/data.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Guides", url: "/roman/guides/" }, { name: "Reading Roman coins", url: "/roman/guides/how-to-read-roman-coins/" }];
+const abbr = [
+  ["IMP", "Imperator", "Victorious general; later a title of the emperor"],
+  ["CAES / CAESAR", "Caesar", "Family name that became an imperial title"],
+  ["AVG", "Augustus", "The emperor's title"],
+  ["DIVI F", "Divi filius", "Son of the deified (emperor)"],
+  ["P M / PONTIF MAX", "Pontifex Maximus", "Chief priest of Rome"],
+  ["TR P / TR POT", "Tribunicia potestate", "Holder of tribunician power, often numbered by year"],
+  ["COS", "Consul", "Often followed by a numeral: COS III = consul for the third time"],
+  ["P P", "Pater patriae", "Father of the country"],
+  ["GERM", "Germanicus", "Victory title for wars in Germany"],
+  ["S C", "Senatus consulto", "By decree of the Senate; common on bronze coins"],
+];
+---
+<Base title="How to read Roman coins: legends and abbreviations explained" description="How to read the legend on a Roman coin and identify the emperor: common abbreviations like IMP, AVG, P M, TR P and COS explained, with each emperor's coin names." breadcrumbs={crumbs} type="article">
+  <section class="wrap hero">
+    <p class="eyebrow">Guide</p>
+    <h1>How to read Roman coins</h1>
+    <p class="lede">Roman coin inscriptions were cut letter by letter into the dies, so they are heavily abbreviated. Once you know a dozen abbreviations you can identify most emperors.</p>
+  </section>
+  <section class="wrap section narrow prose">
+    <h2>Step 1: find the name</h2>
+    <p>On imperial coins the legend around the portrait (the obverse) names the ruler. Ignore the titles and look for the personal name: NERO, VESPASIANVS, HADRIANVS. Remember that Romans wrote V for U.</p>
+    <h2>Step 2: decode the titles</h2>
+  </section>
+  <section class="wrap section">
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Abbreviation</th><th>Latin</th><th>Meaning</th></tr></thead>
+        <tbody>{abbr.map(([a, l, m]) => <tr><td class="legend">{a}</td><td><em>{l}</em></td><td>{m}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="wrap section narrow prose">
+    <h2>Step 3: match the type</h2>
+    <p>With the ruler known, match the reverse design and legend in a catalogue. The free <a href="https://numismatics.org/ocre/" rel="noopener" target="_blank">OCRE</a> database covers Roman imperial coins and <a href="https://numismatics.org/crro/" rel="noopener" target="_blank">CRRO</a> covers the Republic.</p>
+    <h2>Emperors' names as they appear on coins</h2>
+  </section>
+  <section class="wrap section">
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Ruler</th><th>Legend forms</th></tr></thead>
+        <tbody>{rulersChrono.map((r) => <tr><td><a href={`/roman/${r.slug}/`}>{r.name}</a></td><td class="legend">{r.legends.join(" · ")}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <div class="wrap"><Sources ids={["coinweek-reading-roman", "ans-ocre-identify", "ocre", "crro", "ans-intro-roman"]} /></div>
+</Base>

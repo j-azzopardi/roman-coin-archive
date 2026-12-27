@@ -1,0 +1,48 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { rulersChrono, dynastyMap, typesForRuler, fmtReign } from "../../../lib/data.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Emperors", url: "/roman/emperors/" }];
+const jsonld = {
+  "@context": "https://schema.org", "@type": "ItemList", name: "Roman rulers and their coins",
+  itemListElement: rulersChrono.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, url: new URL(`/roman/${r.slug}/`, Astro.site).toString() })),
+};
+---
+<Base title="Roman emperors and their coins: a complete list" description="Every Roman ruler in the archive in date order, from Julius Caesar and Brutus to Constantine the Great, with their reigns and coins." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero">
+    <p class="eyebrow">Emperors</p>
+    <h1>Roman emperors and their coins</h1>
+    <p class="lede">Rulers in date order. Each page explains how their name appears on coins, what their coins sell for and where to buy one.</p>
+    <label class="small muted" for="q">Filter by name</label>
+    <input id="q" type="search" placeholder="e.g. Nero" style="display:block;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:99px;width:min(360px,100%);font:inherit;background:var(--card)" />
+  </section>
+  <section class="wrap section">
+    <div class="table-scroll">
+      <table class="data" id="rulers">
+        <thead><tr><th>Ruler</th><th>Role</th><th>Dates</th><th>Dynasty</th><th>Coin types</th></tr></thead>
+        <tbody>
+          {rulersChrono.map((r) => (
+            <tr data-name={`${r.name} ${r.fullName}`.toLowerCase()}>
+              <td><a href={`/roman/${r.slug}/`}><strong>{r.name}</strong></a></td>
+              <td>{r.role}</td>
+              <td>{fmtReign(r)}</td>
+              <td>{r.dynasty ? <a href={`/roman/dynasties/${r.dynasty}/`}>{dynastyMap[r.dynasty].name}</a> : "—"}</td>
+              <td>{typesForRuler(r.slug).length || "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script>
+    const q = document.getElementById("q");
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) q.value = params.get("q");
+    const run = () => {
+      const v = q.value.trim().toLowerCase();
+      document.querySelectorAll("#rulers tbody tr").forEach((tr) => {
+        tr.hidden = v && !tr.dataset.name.includes(v);
+      });
+    };
+    q.addEventListener("input", run); run();
+  </script>
+</Base>

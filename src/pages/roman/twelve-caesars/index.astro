@@ -1,0 +1,58 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Sources from "../../../components/Sources.astro";
+import { twelveCaesars, typesForRuler, typeUrl, fmtReign, listingsFor, priceStats, fmtMoney } from "../../../lib/data.mjs";
+import { searchUrl, customId } from "../../../lib/ebay.mjs";
+
+const rows = twelveCaesars.map((r) => {
+  const s = priceStats(listingsFor(`ruler:${r.slug}`, { limit: 0 }));
+  return { r, s, types: typesForRuler(r.slug) };
+});
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Twelve Caesars", url: "/roman/twelve-caesars/" }];
+const jsonld = {
+  "@context": "https://schema.org", "@type": "ItemList", name: "The Twelve Caesars",
+  itemListElement: twelveCaesars.map((r) => ({ "@type": "ListItem", position: r.twelveCaesars, name: r.name, url: new URL(`/roman/${r.slug}/`, Astro.site).toString() })),
+};
+---
+<Base title="Twelve Caesars coins: how to collect the set" description="Coins of the Twelve Caesars, from Julius Caesar to Domitian: which coins to look for, which are hardest to find, current prices and where to buy each one." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero">
+    <p class="eyebrow">The set</p>
+    <h1>Coins of the Twelve Caesars</h1>
+    <p class="lede">Julius Caesar and the first eleven emperors, as written up by the historian Suetonius in <em>The Twelve Caesars</em>. A coin of each is one of the most popular goals in ancient coin collecting.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>#</th><th>Ruler</th><th>Reign</th><th>Median eBay asking price</th><th>Documented types</th><th></th></tr></thead>
+        <tbody>
+          {rows.map(({ r, s, types }) => (
+            <tr>
+              <td>{r.twelveCaesars}</td>
+              <td><a href={`/roman/${r.slug}/`}><strong>{r.name}</strong></a></td>
+              <td>{fmtReign(r)}</td>
+              <td>{s ? `${fmtMoney(s.median, s.currency)} (${s.count} listings)` : "—"}</td>
+              <td>{types.length ? types.map((t, i) => <>{i > 0 && ", "}<a href={typeUrl(t)}>{t.title.replace(r.name + " ", "")}</a></>) : "—"}</td>
+              <td><a href={searchUrl({ query: r.ebayQuery, cid: customId("twelve-caesars", r.slug) })} rel="sponsored nofollow noopener" target="_blank">Shop →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Asking prices come from current eBay listings and change daily. They are a rough guide, not valuations.</p>
+  </section>
+
+  <section class="wrap section narrow prose">
+    <h2>Which Twelve Caesars coins are hardest?</h2>
+    <p>The short reigns are the bottleneck. Galba, Otho and Vitellius each ruled for months during the civil war of AD 68–69, and Caligula's gold and silver are usually the hardest types to find when completing a set (<a href="https://coinweek.com/ancient-coins/coinweek-ancient-coin-series-coins-twelve-caesars/" rel="noopener" target="_blank">CoinWeek</a>). Otho struck no bronze coins at all, so a silver denarius is the usual choice for him.</p>
+    <h2>How to build a set on a budget</h2>
+    <ul>
+      <li><strong>Mix metals.</strong> Bronze asses and dupondii are usually far cheaper than silver for the same emperor.</li>
+      <li><strong>Start with the long reigns.</strong> Augustus, Vespasian and Domitian struck huge numbers of denarii; buy those first and save for the rarities.</li>
+      <li><strong>Choose condition over rarity.</strong> A clear portrait and legible legend matter more to the look of a set than a scarce reverse.</li>
+      <li><strong>Buy the expensive ones carefully.</strong> Popular types are the most faked. Read our <a href="/roman/guides/spot-fake-roman-coins/">fake-spotting guide</a>.</li>
+    </ul>
+  </section>
+
+  <div class="wrap"><Sources ids={["wiki-twelve-caesars", "coinweek-12-caesars", "wiki-four-emperors", "wiki-otho"]} /></div>
+</Base>

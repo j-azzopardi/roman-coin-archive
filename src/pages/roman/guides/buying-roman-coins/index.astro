@@ -1,0 +1,46 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import Sources from "../../../../components/Sources.astro";
+import { searchUrl, customId } from "../../../../lib/ebay.mjs";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Guides", url: "/roman/guides/" }, { name: "Buying Roman coins", url: "/roman/guides/buying-roman-coins/" }];
+const tiers = [
+  { t: "Under $50", d: "Late Roman bronzes (Constantine and his family) and worn asses and dupondii of the earlier emperors.", q: "constantine roman bronze coin" },
+  { t: "$50–$250", d: "Silver denarii of common emperors in decent condition, and better bronzes.", q: "roman denarius" },
+  { t: "$250–$1,000", d: "Denarii of popular rulers in fine condition, Twelve Caesars silver, attractive sestertii.", q: "twelve caesars denarius" },
+  { t: "$1,000 and up", d: "Rare rulers, lifetime portraits of Julius Caesar, gold aurei and solidi.", q: "roman aureus" },
+];
+---
+<Base title="Buying Roman coins: a beginner's guide" description="How to buy authentic Roman coins: what to buy at each budget, where to buy, how to check sellers and coins, and how to avoid fakes." breadcrumbs={crumbs} type="article">
+  <section class="wrap hero">
+    <p class="eyebrow">Guide</p>
+    <h1>Buying Roman coins: a beginner's guide</h1>
+    <p class="lede">You can own a genuine coin handled in the Roman Empire for less than the price of a meal out. Here is what your budget buys and how to buy safely.</p>
+  </section>
+  <section class="wrap section">
+    <h2>What your budget buys</h2>
+    <div class="grid grid-wide">
+      {tiers.map((x) => (
+        <a class="card" href={searchUrl({ query: x.q, cid: customId("buying-guide", x.t) })} rel="sponsored nofollow noopener" target="_blank">
+          <span class="num">{x.t}</span><span>{x.d}</span><span class="meta">Browse on eBay →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section narrow prose">
+    <h2>Where to buy</h2>
+    <ul>
+      <li><strong>Specialist dealers</strong> offer guarantees and expert descriptions, at higher prices.</li>
+      <li><strong>Auction houses</strong> such as CNG, Heritage, Leu, NAC and Roma handle the best coins and publish full results.</li>
+      <li><strong>eBay</strong> has the widest choice and the lowest prices, but quality varies. Buy from established sellers with clear return policies, and use the checks in our <a href="/roman/guides/spot-fake-roman-coins/">fake-spotting guide</a>.</li>
+    </ul>
+    <h2>Five rules</h2>
+    <ol>
+      <li>Learn to <a href="/roman/guides/how-to-read-roman-coins/">read the legend</a> so you can check the coin is who the seller says it is.</li>
+      <li>Compare the coin with documented examples of the same type.</li>
+      <li>Prefer a clear portrait over a rare reverse when you are starting out.</li>
+      <li>Never pay a premium for a famous coin without provenance.</li>
+      <li>Check the laws on importing ancient coins where you live.</li>
+    </ol>
+  </section>
+  <div class="wrap"><Sources ids={["ans-intro-roman", "coinsweekly-forgeries", "coinweek-reading-roman"]} /></div>
+</Base>

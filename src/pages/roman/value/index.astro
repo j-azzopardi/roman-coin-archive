@@ -1,0 +1,90 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Sources from "../../../components/Sources.astro";
+import PriceBand from "../../../components/PriceBand.astro";
+import { rulersChrono, denominations, listingsFor, priceStats, fmtMoney } from "../../../lib/data.mjs";
+import { searchUrl, customId } from "../../../lib/ebay.mjs";
+
+const rulerRows = rulersChrono.map((r) => ({ r, s: priceStats(listingsFor(`ruler:${r.slug}`, { limit: 0 })) }));
+const denomRows = denominations.map((d) => ({ d, s: priceStats(listingsFor(`denom:${d.slug}`, { limit: 0 })) }));
+const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Values", url: "/roman/value/" }];
+const faq = [
+  { q: "How much are Roman coins worth?", a: "From a few dollars for worn late Roman bronzes to six figures for rare gold. Most collectable silver denarii of common emperors sell in the tens to low hundreds of dollars. The metal, the condition, the rarity of the type and who is portrayed drive the price." },
+  { q: "Are Roman coins rare?", a: "Not as a group. Rome struck coins in enormous numbers for centuries, so many types are common. Rarity comes from short reigns (such as Otho), small issues, gold, famous types (such as EID MAR) and exceptional condition." },
+  { q: "How do I find out what my Roman coin is worth?", a: "First identify it: read the legend around the portrait to find the ruler, then match the reverse in a catalogue such as OCRE. Then compare recent sale prices for the same type in similar condition. For valuable coins, ask a specialist dealer or a grading service." },
+];
+const jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+<Base title="How much are Roman coins worth? A price guide" description="What Roman coins are worth today: price ranges by emperor and coin type from live market listings, what makes a Roman coin valuable, and how to value your own coin." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero">
+    <p class="eyebrow">Price guide</p>
+    <h1>How much are Roman coins worth?</h1>
+    <p class="lede">From a few dollars for a worn bronze to six figures for rare gold. This page uses current market listings to show typical asking prices by ruler and by coin, and explains what drives the price.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>All Roman coins on the market now</h2>
+    <PriceBand group="general" label="Roman coins" />
+  </section>
+
+  <section class="wrap section narrow prose">
+    <h2>What makes a Roman coin valuable</h2>
+    <ul>
+      <li><strong>Metal.</strong> Gold aurei and solidi cost far more than silver denarii, which cost more than bronze.</li>
+      <li><strong>Who is on it.</strong> Famous names (Julius Caesar, Brutus, Nero) and short-reigning emperors (Otho, Galba) command premiums.</li>
+      <li><strong>Rarity of the type.</strong> Catalogues such as RIC give rarity ratings; small issues and unusual reverses cost more.</li>
+      <li><strong>Condition.</strong> A sharp portrait, full legends and a well-centred strike can multiply the price of the same type.</li>
+      <li><strong>Provenance.</strong> A documented history (old collections, past auctions) adds value and reduces the risk of a fake or looted coin.</li>
+    </ul>
+    <p>Record prices show the ceiling: a Caligula aureus sold for $600,000 at Heritage in January 2025, and an EID MAR denarius of Brutus made 350,000 Swiss francs in 2008.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Roman coin prices by ruler</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Ruler</th><th>Listings</th><th>Lowest</th><th>Median</th><th>Highest</th><th></th></tr></thead>
+        <tbody>
+          {rulerRows.map(({ r, s }) => (
+            <tr>
+              <td><a href={`/roman/${r.slug}/`}>{r.name}</a></td>
+              <td>{s?.count ?? "—"}</td>
+              <td>{s ? fmtMoney(s.min, s.currency) : "—"}</td>
+              <td>{s ? fmtMoney(s.median, s.currency) : "—"}</td>
+              <td>{s ? fmtMoney(s.max, s.currency) : "—"}</td>
+              <td><a href={searchUrl({ query: r.ebayQuery, cid: customId("value", r.slug) })} rel="sponsored nofollow noopener" target="_blank">Listings →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Roman coin prices by denomination</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Coin</th><th>Metal</th><th>Listings</th><th>Median asking</th><th></th></tr></thead>
+        <tbody>
+          {denomRows.map(({ d, s }) => (
+            <tr>
+              <td><a href={`/roman/denominations/${d.slug}/`}>{d.name}</a></td>
+              <td>{d.metal}</td>
+              <td>{s?.count ?? "—"}</td>
+              <td>{s ? fmtMoney(s.median, s.currency) : "—"}</td>
+              <td><a href={searchUrl({ query: d.ebayQuery, cid: customId("value", d.slug) })} rel="sponsored nofollow noopener" target="_blank">Listings →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Figures are asking prices on current eBay listings, not completed sales. Use them as a rough guide only.</p>
+  </section>
+
+  <section class="wrap section narrow">
+    <h2>Questions</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </section>
+
+  <div class="wrap"><Sources ids={["coinweek-heritage-nyinc-2025", "wiki-ides-coin", "ocre", "ans-ocre-identify", "wiki-roman-currency"]} /></div>
+</Base>
