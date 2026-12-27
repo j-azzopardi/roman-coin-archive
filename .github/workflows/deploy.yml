@@ -2,11 +2,10 @@
 # requires listing data shown to users to be kept current), and on every push.
 name: Refresh listings and deploy
 
+# Manual for now: the site is on GitHub Pages (pages.yml). When moving to
+# Cloudflare with your own domain, restore the push and schedule triggers
+# here and remove them from pages.yml.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 jobs:
