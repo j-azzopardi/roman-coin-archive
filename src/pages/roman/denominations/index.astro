@@ -1,4 +1,6 @@
 ---
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Sources from "../../../components/Sources.astro";
 import { denominations } from "../../../lib/data.mjs";
@@ -13,7 +15,7 @@ const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/
   <section class="wrap section">
     <div class="grid grid-wide">
       {denominations.map((d) => (
-        <a class="card" href={`/roman/denominations/${d.slug}/`}>
+        <a class="card" href={`/roman/denominations/${d.slug}/`}><Thumb k={`denom-${d.slug}`} variant="coin" />
           <span class="num">{d.metal.toUpperCase()}</span>
           <h3>{d.name}</h3>
           <span class="meta">{d.relation}</span>

@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "fetch:ebay": "node scripts/fetch-ebay.mjs",
     "check:data": "node scripts/check-data.mjs",
-    "refresh": "npm run fetch:ebay && npm run build"
+    "refresh": "npm run fetch:ebay && npm run build",
+    "fetch:images": "node scripts/fetch-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

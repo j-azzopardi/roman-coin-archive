@@ -1,4 +1,6 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img, imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Sources from "../../../components/Sources.astro";
 import { twelveCaesars, typesForRuler, typeUrl, fmtReign, listingsFor, priceStats, fmtMoney } from "../../../lib/data.mjs";
@@ -14,14 +16,24 @@ const jsonld = {
   itemListElement: twelveCaesars.map((r) => ({ "@type": "ListItem", position: r.twelveCaesars, name: r.name, url: new URL(`/roman/${r.slug}/`, Astro.site).toString() })),
 };
 ---
-<Base title="Twelve Caesars coins: how to collect the set" description="Coins of the Twelve Caesars, from Julius Caesar to Domitian: which coins to look for, which are hardest to find, current prices and where to buy each one." breadcrumbs={crumbs} jsonld={jsonld}>
-  <section class="wrap hero">
+<Base image={img("page-twelve-caesars")?.src} title="Twelve Caesars coins: how to collect the set" description="Coins of the Twelve Caesars, from Julius Caesar to Domitian: which coins to look for, which are hardest to find, current prices and where to buy each one." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">The set</p>
     <h1>Coins of the Twelve Caesars</h1>
     <p class="lede">Julius Caesar and the first eleven emperors, as written up by the historian Suetonius in <em>The Twelve Caesars</em>. A coin of each is one of the most popular goals in ancient coin collecting.</p>
+  </div>
+    <Figure k="page-twelve-caesars" variant="portrait" eager />
   </section>
 
   <section class="wrap section">
+    <h2>The twelve, in order</h2>
+    <div class="portrait-strip">
+      {twelveCaesars.map((r) => img(`ruler-${r.slug}`) && (
+        <a href={`/roman/${r.slug}/`}><img src={img(`ruler-${r.slug}`).src} alt={img(`ruler-${r.slug}`).alt} width="180" height="225" loading="lazy" decoding="async" />{r.twelveCaesars}. {r.name}</a>
+      ))}
+    </div>
+    <p class="small muted">Images: Wikimedia Commons; individual credits on each ruler's page and on the <a href="/image-credits/">image credits</a> page.</p>
     <div class="table-scroll">
       <table class="data">
         <thead><tr><th>#</th><th>Ruler</th><th>Reign</th><th>Median eBay asking price</th><th>Documented types</th><th></th></tr></thead>

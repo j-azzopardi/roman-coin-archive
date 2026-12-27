@@ -1,4 +1,6 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img, imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Guides", url: "/roman/guides/" }];
 const guides = [
@@ -9,8 +11,11 @@ const guides = [
   { href: "/roman/twelve-caesars/", t: "Collecting the Twelve Caesars", d: "The classic set, and the hard coins in it." },
 ];
 ---
-<Base title="Roman coin guides" description="Guides for Roman coin collectors: spotting fakes, buying safely, reading legends, valuing coins and collecting the Twelve Caesars." breadcrumbs={crumbs}>
-  <section class="wrap hero"><p class="eyebrow">Guides</p><h1>Roman coin guides</h1></section>
+<Base image={img("page-guides")?.src} title="Roman coin guides" description="Guides for Roman coin collectors: spotting fakes, buying safely, reading legends, valuing coins and collecting the Twelve Caesars." breadcrumbs={crumbs}>
+  <section class="wrap hero hero-media">
+    <div><p class="eyebrow">Guides</p><h1>Roman coin guides</h1></div>
+    <Figure k="page-guides" variant="wide" eager />
+  </section>
   <section class="wrap section">
     <div class="grid grid-wide">
       {guides.map((g) => <a class="card" href={g.href}><h3>{g.t}</h3><span class="meta">{g.d}</span></a>)}

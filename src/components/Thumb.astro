@@ -1,0 +1,9 @@
+---
+// Small decorative image at the top of a card. The card's heading names the
+// subject, so alt is empty; credits are on the target page and /image-credits/.
+import { img } from "../lib/data.mjs";
+interface Props { k: string; variant?: "portrait" | "coin" | "wide" }
+const { k, variant = "wide" } = Astro.props;
+const i = img(k);
+---
+{i && <img class={`thumb thumb-${variant}`} src={i.src} width={i.width} height={i.height} alt="" loading="lazy" decoding="async" />}

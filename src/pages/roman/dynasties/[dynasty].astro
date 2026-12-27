@@ -1,4 +1,8 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img } from "../../../lib/data.mjs";
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Sources from "../../../components/Sources.astro";
 import { dynasties, rulersForDynasty, fmtReign, typesForRuler } from "../../../lib/data.mjs";
@@ -13,16 +17,19 @@ const crumbs = [
   { name: "Dynasties", url: "/roman/dynasties/" }, { name: d.name, url: `/roman/dynasties/${d.slug}/` },
 ];
 ---
-<Base title={`${d.name} coins (${fmtReign(d)})`} description={`Coins of the ${d.name}, ${fmtReign(d)}: ${members.map((m) => m.name).join(", ")}. ${d.summary}`.slice(0, 300)} breadcrumbs={crumbs}>
-  <section class="wrap hero">
+<Base image={img(`dynasty-${d.slug}`)?.src} title={`${d.name} coins (${fmtReign(d)})`} description={`Coins of the ${d.name}, ${fmtReign(d)}: ${members.map((m) => m.name).join(", ")}. ${d.summary}`.slice(0, 300)} breadcrumbs={crumbs}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">Dynasty · {fmtReign(d)}</p>
     <h1>{d.name} coins</h1>
     <p class="lede">{d.summary}</p>
+  </div>
+    <Figure k={`dynasty-${d.slug}`} variant="wide" eager />
   </section>
   <section class="wrap section">
     <div class="grid grid-wide">
       {members.map((r) => (
-        <a class="card" href={`/roman/${r.slug}/`}>
+        <a class="card" href={`/roman/${r.slug}/`}><Thumb k={`ruler-${r.slug}`} variant="portrait" />
           <span class="num">{fmtReign(r)}</span>
           <h3>{r.name}</h3>
           <span class="meta">{r.collecting}</span>

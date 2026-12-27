@@ -1,4 +1,8 @@
 ---
+import Figure from "../../components/Figure.astro";
+import { img } from "../../lib/data.mjs";
+import Thumb from "../../components/Thumb.astro";
+import { imgKeyForType } from "../../lib/data.mjs";
 import Base from "../../layouts/Base.astro";
 import Listings from "../../components/Listings.astro";
 import Sources from "../../components/Sources.astro";
@@ -13,11 +17,14 @@ const faq = [
 ];
 const jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
-<Base title="Ancient Roman coins: a complete guide" description="Everything about ancient Roman coins: emperors, denominations, famous coins, what they are worth and where to buy authentic Roman coins." breadcrumbs={crumbs} jsonld={jsonld}>
-  <section class="wrap hero">
+<Base image={img("page-roman")?.src} title="Ancient Roman coins: a complete guide" description="Everything about ancient Roman coins: emperors, denominations, famous coins, what they are worth and where to buy authentic Roman coins." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">Roman coins</p>
     <h1>Ancient Roman coins</h1>
     <p class="lede">Rome struck coins for more than seven centuries, in gold, silver, brass and copper. Most of them carry the portrait and titles of the ruler who issued them, which is why collectors usually start with an emperor.</p>
+  </div>
+    <Figure k="page-roman" variant="wide" eager />
   </section>
 
   <section class="wrap section">
@@ -27,7 +34,7 @@ const jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntit
         <h3><a href={`/roman/dynasties/${d.slug}/`}>{d.name}</a> <span class="muted small">{fmtReign(d)}</span></h3>
         <div class="grid">
           {rulersForDynasty(d.slug).map((r) => (
-            <a class="card" href={`/roman/${r.slug}/`}><h3>{r.name}</h3><span class="meta">{r.role} · {fmtReign(r)}</span></a>
+            <a class="card" href={`/roman/${r.slug}/`}><Thumb k={`ruler-${r.slug}`} variant="portrait" /><h3>{r.name}</h3><span class="meta">{r.role} · {fmtReign(r)}</span></a>
           ))}
         </div>
       </>
@@ -54,7 +61,7 @@ const jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntit
     <h2>Notable coin types</h2>
     <div class="grid grid-wide">
       {coinTypes.map((t) => (
-        <a class="card" href={typeUrl(t)}>
+        <a class="card" href={typeUrl(t)}><Thumb k={imgKeyForType(t)} variant="coin" />
           <span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span>
           <h3>{t.title}</h3>
           <span class="meta">{t.references.map((r) => `${r.catalogue} ${r.number}`).join(", ")}</span>

@@ -1,4 +1,8 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img } from "../../../lib/data.mjs";
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Listings from "../../../components/Listings.astro";
 import Sources from "../../../components/Sources.astro";
@@ -16,18 +20,21 @@ const crumbs = [
 ];
 const plural = { denarius: "denarii", aureus: "aurei", sestertius: "sestertii", quinarius: "quinarii", dupondius: "dupondii", as: "asses", antoninianus: "antoniniani", solidus: "solidi" }[d.slug] ?? d.name + "s";
 ---
-<Base title={`Roman ${d.name.toLowerCase()}: history, value and coins for sale`} description={`The Roman ${d.name.toLowerCase()} (${d.metal.toLowerCase()}): ${d.summary}`.slice(0, 300)} breadcrumbs={crumbs}>
-  <section class="wrap hero">
+<Base image={img(`denom-${d.slug}`)?.src} title={`Roman ${d.name.toLowerCase()}: history, value and coins for sale`} description={`The Roman ${d.name.toLowerCase()} (${d.metal.toLowerCase()}): ${d.summary}`.slice(0, 300)} breadcrumbs={crumbs}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">{d.metal} · {d.relation}</p>
     <h1>The Roman {d.name.toLowerCase()}</h1>
     <p class="lede">{d.summary}</p>
+  </div>
+    <Figure k={`denom-${d.slug}`} variant="coin" eager />
   </section>
 
   {types.length > 0 && (
     <section class="wrap section">
       <h2>Notable Roman {plural}</h2>
       <div class="grid grid-wide">
-        {types.map((t) => <a class="card" href={typeUrl(t)}><span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span><h3>{t.title}</h3></a>)}
+        {types.map((t) => <a class="card" href={typeUrl(t)}><Thumb k={imgKeyForType(t)} variant="coin" /><span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span><h3>{t.title}</h3></a>)}
       </div>
     </section>
   )}

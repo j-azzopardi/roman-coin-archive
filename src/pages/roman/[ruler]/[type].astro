@@ -1,4 +1,8 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img } from "../../../lib/data.mjs";
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Listings from "../../../components/Listings.astro";
 import Sources from "../../../components/Sources.astro";
@@ -29,8 +33,9 @@ const jsonld = {
   identifier: t.references.map((x) => `${x.catalogue} ${x.number}`),
 };
 ---
-<Base {title} {description} breadcrumbs={crumbs} jsonld={jsonld} type="article">
-  <section class="wrap hero">
+<Base image={img(imgKeyForType(t))?.src} {title} {description} breadcrumbs={crumbs} jsonld={jsonld} type="article">
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow"><a href={`/roman/${r.slug}/`}>{r.name}</a> · {denom?.name} · {t.date}</p>
     <h1>{t.title}</h1>
     {t.popularName && <p class="lede">Also known as the <strong>{t.popularName}</strong>.</p>}
@@ -38,6 +43,8 @@ const jsonld = {
       {t.tags.map((g) => <li class="tag">{g.replace(/-/g, " ")}</li>)}
       {t.fakeRisk && <li class="tag warn">Fake risk: {t.fakeRisk}</li>}
     </ul>
+  </div>
+    <Figure k={imgKeyForType(t)} variant="coin" eager />
   </section>
 
   <section class="wrap two-col">
@@ -95,7 +102,7 @@ const jsonld = {
     <section class="wrap section">
       <h2>More {r.name} coins</h2>
       <div class="grid grid-wide">
-        {more.map((x) => <a class="card" href={typeUrl(x)}><span class="num">{x.date}</span><h3>{x.title}</h3></a>)}
+        {more.map((x) => <a class="card" href={typeUrl(x)}><Thumb k={imgKeyForType(x)} variant="coin" /><span class="num">{x.date}</span><h3>{x.title}</h3></a>)}
       </div>
     </section>
   )}

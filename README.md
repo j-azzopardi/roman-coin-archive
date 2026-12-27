@@ -99,3 +99,13 @@ Leave a field `null` rather than guessing.
   `Person`, `CreativeWork`, `WebSite`
 - `sitemap-index.xml` and `robots.txt` generated at build time
 - Static HTML and no client-side frameworks, so pages load fast
+
+## Images
+
+Every image comes from Wikimedia Commons, under public-domain or Creative
+Commons licences that allow commercial use. `scripts/image-manifest.mjs` lists
+which file illustrates which page; `npm run fetch:images` downloads them to
+`public/images/`, compresses them (macOS `sips`) and writes the author, licence
+and source link of each to `src/data/images.json`. Pages print that credit
+under each large image, and `/image-credits/` lists them all. To add or change
+an image, edit the manifest and run the script again (`--force` re-downloads).

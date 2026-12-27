@@ -1,4 +1,8 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img } from "../../../lib/data.mjs";
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Listings from "../../../components/Listings.astro";
 import Sources from "../../../components/Sources.astro";
@@ -25,6 +29,7 @@ const description = `${r.name} coins (${fmtReign(r)}): the coins struck under ${
 const jsonld = {
   "@context": "https://schema.org", "@type": "Person", name: r.fullName, alternateName: r.name,
   description: r.bio, jobTitle: r.role,
+  ...(img(`ruler-${r.slug}`) && { image: new URL(img(`ruler-${r.slug}`).src, Astro.site).toString() }),
   sameAs: r.sources.filter((s) => s.startsWith("wiki-")).map((s) => sourceMap[s]?.url).filter(Boolean).slice(0, 1),
 };
 const shopLinks = [
@@ -34,11 +39,14 @@ const shopLinks = [
   { label: "Certified (NGC)", q: `${r.name} NGC` },
 ];
 ---
-<Base {title} {description} breadcrumbs={crumbs} jsonld={jsonld}>
-  <section class="wrap hero">
+<Base image={img(`ruler-${r.slug}`)?.src} {title} {description} breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">{r.role}{dyn && <> · <a href={`/roman/dynasties/${dyn.slug}/`}>{dyn.name}</a></>}{r.twelveCaesars && <> · Twelve Caesars no. {r.twelveCaesars}</>}</p>
     <h1>{r.name} coins</h1>
     <p class="lede">{r.collecting}</p>
+  </div>
+    <Figure k={`ruler-${r.slug}`} variant="portrait" eager />
   </section>
 
   <section class="wrap two-col">
@@ -68,7 +76,7 @@ const shopLinks = [
       <h2>Notable {r.name} coins</h2>
       <div class="grid grid-wide">
         {types.map((t) => (
-          <a class="card" href={typeUrl(t)}>
+          <a class="card" href={typeUrl(t)}><Thumb k={imgKeyForType(t)} variant="coin" />
             <span class="num">{t.denomination.toUpperCase()} · {t.date}</span>
             <h3>{t.title}</h3>
             <span class="meta">{t.significance}</span>

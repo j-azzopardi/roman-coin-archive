@@ -75,3 +75,10 @@ export const stats = {
   sources: sources.length,
   listings: listings.items.length,
 };
+
+import images from "../data/images.json";
+export { images };
+/** Credited image record from src/data/images.json, or null. */
+export const img = (key) => images[key] ?? null;
+/** Image key for a ruler, coin type, denomination or dynasty, falling back sensibly. */
+export const imgKeyForType = (t) => (images[`type-${t.slug}`] ? `type-${t.slug}` : `ruler-${t.ruler}`);

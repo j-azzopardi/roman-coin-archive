@@ -1,4 +1,6 @@
 ---
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Listings from "../../../components/Listings.astro";
 import { rulersChrono } from "../../../lib/data.mjs";
@@ -43,7 +45,7 @@ const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/
     <h2>Shop by emperor</h2>
     <div class="grid">
       {rulersChrono.map((r) => (
-        <a class="card" href={searchUrl({ query: r.ebayQuery, cid: customId("for-sale", r.slug) })} rel="sponsored nofollow noopener" target="_blank">
+        <a class="card" href={searchUrl({ query: r.ebayQuery, cid: customId("for-sale", r.slug) })} rel="sponsored nofollow noopener" target="_blank"><Thumb k={`ruler-${r.slug}`} variant="portrait" />
           <h3>{r.name}</h3>
           <span class="meta">Search “{r.ebayQuery}” on eBay →</span>
         </a>

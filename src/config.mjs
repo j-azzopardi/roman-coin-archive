@@ -13,7 +13,8 @@ export const SITE = {
 // https://partnernetwork.ebay.com → Campaigns. Without it, links still work
 // but earn nothing.
 export const EBAY = {
-  campaignId: process.env.EPN_CAMPAIGN_ID || "",
+  // Public: it appears in every affiliate link, so it is safe to commit.
+  campaignId: process.env.EPN_CAMPAIGN_ID || "5339294768",
   marketplace: process.env.EBAY_MARKETPLACE || "EBAY_US",
 };
 

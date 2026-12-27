@@ -1,4 +1,8 @@
 ---
+import Figure from "../components/Figure.astro";
+import { img } from "../lib/data.mjs";
+import Thumb from "../components/Thumb.astro";
+import { imgKeyForType } from "../lib/data.mjs";
 import Base from "../layouts/Base.astro";
 import Listings from "../components/Listings.astro";
 import { SITE } from "../config.mjs";
@@ -11,8 +15,9 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: Astro.site?.toString() },
 ];
 ---
-<Base title={`${SITE.name}: Roman coins, values and where to buy`} description="A sourced guide to Roman coins: every emperor's coinage, famous coins like the EID MAR denarius, current market prices and live listings to buy." jsonld={jsonld}>
-  <section class="wrap hero">
+<Base image={img("page-home")?.src} title={`${SITE.name}: Roman coins, values and where to buy`} description="A sourced guide to Roman coins: every emperor's coinage, famous coins like the EID MAR denarius, current market prices and live listings to buy." jsonld={jsonld}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">Ancient Rome, 211 BC – AD 491</p>
     <h1>Roman coins, from the coins of Caesar to the gold of Constantine</h1>
     <p class="lede">The stories behind Roman coins, what they are worth today and where to buy them. Every fact links to its source; anything we cannot confirm stays blank.</p>
@@ -26,6 +31,8 @@ const jsonld = [
       {stats.listings > 0 && <li><b>{stats.listings.toLocaleString("en-US")}</b><span>live eBay listings tracked</span></li>}
       <li><b>{stats.sources}</b><span>sources cited</span></li>
     </ul>
+  </div>
+    <Figure k="page-home" variant="wide" eager />
   </section>
 
   <section class="wrap section">
@@ -33,7 +40,7 @@ const jsonld = [
     <p class="muted">The rulers in Suetonius' biographies, and the most popular set for collectors of Roman coins.</p>
     <div class="grid">
       {twelveCaesars.map((r) => (
-        <a class="card" href={`/roman/${r.slug}/`}>
+        <a class="card" href={`/roman/${r.slug}/`}><Thumb k={`ruler-${r.slug}`} variant="portrait" />
           <span class="num">{String(r.twelveCaesars).padStart(2, "0")}</span>
           <h3>{r.name}</h3>
           <span class="meta">{fmtReign(r)}</span>
@@ -47,7 +54,7 @@ const jsonld = [
       <h2>Famous Roman coins</h2>
       <div class="grid grid-wide">
         {famous.map((t) => (
-          <a class="card" href={typeUrl(t)}>
+          <a class="card" href={typeUrl(t)}><Thumb k={imgKeyForType(t)} variant="coin" />
             <span class="num">{rulerMap[t.ruler].name.toUpperCase()} · {t.date}</span>
             <h3>{t.title}</h3>
             <span class="meta">{t.significance}</span>
@@ -61,7 +68,7 @@ const jsonld = [
     <h2>Browse by coin</h2>
     <div class="grid">
       {denominations.map((d) => (
-        <a class="card" href={`/roman/denominations/${d.slug}/`}>
+        <a class="card" href={`/roman/denominations/${d.slug}/`}><Thumb k={`denom-${d.slug}`} variant="coin" />
           <h3>{d.name}</h3>
           <span class="meta">{d.metal} · {d.relation}</span>
         </a>

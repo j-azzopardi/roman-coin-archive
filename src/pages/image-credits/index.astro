@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { images } from "../../lib/data.mjs";
+const list = Object.entries(images).sort(([a], [b]) => a.localeCompare(b));
+const crumbs = [{ name: "Home", url: "/" }, { name: "Image credits", url: "/image-credits/" }];
+---
+<Base title="Image credits" description="Credits and licences for every image on the site. All images come from Wikimedia Commons under public-domain or Creative Commons licences." breadcrumbs={crumbs}>
+  <section class="wrap hero narrow">
+    <p class="eyebrow">Credits</p>
+    <h1>Image credits</h1>
+    <p class="lede">Every image on this site comes from Wikimedia Commons and is in the public domain or under a Creative Commons licence that allows reuse. Follow a link to see the original file and its full licence terms.</p>
+  </section>
+  <section class="wrap section">
+    <div class="table-scroll">
+      <table class="data credits-table">
+        <thead><tr><th>Image</th><th>Shows</th><th>Author</th><th>Licence</th></tr></thead>
+        <tbody>
+          {list.map(([, i]) => (
+            <tr>
+              <td><a href={i.source} rel="noopener" target="_blank"><img src={i.src} alt="" width="72" height="54" loading="lazy" decoding="async" /></a></td>
+              <td><a href={i.source} rel="noopener" target="_blank">{i.alt}</a></td>
+              <td>{i.author}</td>
+              <td>{i.licenceUrl ? <a href={i.licenceUrl} rel="noopener license" target="_blank">{i.licence}</a> : i.licence}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

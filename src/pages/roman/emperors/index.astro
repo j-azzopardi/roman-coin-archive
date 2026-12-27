@@ -1,4 +1,5 @@
 ---
+import { img } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import { rulersChrono, dynastyMap, typesForRuler, fmtReign } from "../../../lib/data.mjs";
 const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Emperors", url: "/roman/emperors/" }];
@@ -22,7 +23,7 @@ const jsonld = {
         <tbody>
           {rulersChrono.map((r) => (
             <tr data-name={`${r.name} ${r.fullName}`.toLowerCase()}>
-              <td><a href={`/roman/${r.slug}/`}><strong>{r.name}</strong></a></td>
+              <td><a class="ruler-cell" href={`/roman/${r.slug}/`}>{img(`ruler-${r.slug}`) && <img src={img(`ruler-${r.slug}`).src} alt="" width="40" height="50" loading="lazy" decoding="async" />}<strong>{r.name}</strong></a></td>
               <td>{r.role}</td>
               <td>{fmtReign(r)}</td>
               <td>{r.dynasty ? <a href={`/roman/dynasties/${r.dynasty}/`}>{dynastyMap[r.dynasty].name}</a> : "—"}</td>

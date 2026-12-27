@@ -1,4 +1,6 @@
 ---
+import Figure from "../../../components/Figure.astro";
+import { img, imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import Sources from "../../../components/Sources.astro";
 import PriceBand from "../../../components/PriceBand.astro";
@@ -15,11 +17,14 @@ const faq = [
 ];
 const jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
-<Base title="How much are Roman coins worth? A price guide" description="What Roman coins are worth today: price ranges by emperor and coin type from live market listings, what makes a Roman coin valuable, and how to value your own coin." breadcrumbs={crumbs} jsonld={jsonld}>
-  <section class="wrap hero">
+<Base image={img("page-value")?.src} title="How much are Roman coins worth? A price guide" description="What Roman coins are worth today: price ranges by emperor and coin type from live market listings, what makes a Roman coin valuable, and how to value your own coin." breadcrumbs={crumbs} jsonld={jsonld}>
+  <section class="wrap hero hero-media">
+    <div>
     <p class="eyebrow">Price guide</p>
     <h1>How much are Roman coins worth?</h1>
     <p class="lede">From a few dollars for a worn bronze to six figures for rare gold. This page uses current market listings to show typical asking prices by ruler and by coin, and explains what drives the price.</p>
+  </div>
+    <Figure k="page-value" variant="coin" eager />
   </section>
 
   <section class="wrap section">

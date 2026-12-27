@@ -1,0 +1,18 @@
+---
+// A credited image from src/data/images.json. Credits are required by the
+// CC BY / CC BY-SA licences most of these images use.
+import { img } from "../lib/data.mjs";
+interface Props { k: string; variant?: "portrait" | "coin" | "wide"; eager?: boolean; caption?: string }
+const { k, variant = "wide", eager = false, caption } = Astro.props;
+const i = img(k);
+---
+{i && (
+  <figure class={`fig fig-${variant}`}>
+    <img src={i.src} width={i.width} height={i.height} alt={i.alt}
+      loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined} />
+    <figcaption>
+      {caption && <span class="cap">{caption}</span>}
+      <span class="credit">Image: <a href={i.source} rel="noopener" target="_blank">{i.author}</a>{", "}{i.licenceUrl ? <a href={i.licenceUrl} rel="noopener license" target="_blank">{i.licence}</a> : i.licence}{", via Wikimedia Commons"}</span>
+    </figcaption>
+  </figure>
+)}

@@ -1,4 +1,6 @@
 ---
+import Thumb from "../../../components/Thumb.astro";
+import { imgKeyForType } from "../../../lib/data.mjs";
 import Base from "../../../layouts/Base.astro";
 import { dynasties, rulersForDynasty, fmtReign } from "../../../lib/data.mjs";
 const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/" }, { name: "Dynasties", url: "/roman/dynasties/" }];
@@ -11,7 +13,7 @@ const crumbs = [{ name: "Home", url: "/" }, { name: "Roman coins", url: "/roman/
   <section class="wrap section">
     <div class="grid grid-wide">
       {dynasties.map((d) => (
-        <a class="card" href={`/roman/dynasties/${d.slug}/`}>
+        <a class="card" href={`/roman/dynasties/${d.slug}/`}><Thumb k={`dynasty-${d.slug}`} variant="wide" />
           <span class="num">{fmtReign(d)}</span>
           <h3>{d.name}</h3>
           <span class="meta">{rulersForDynasty(d.slug).map((r) => r.name).join(" · ")}</span>
