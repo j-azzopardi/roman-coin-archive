@@ -92,6 +92,7 @@ const jsonld = {
   </section>
 
   <div class="wrap">
+    {t.minPriceNote && <p class="small muted">{t.minPriceNote}</p>}
     <Listings group={`type:${t.id}`} query={t.ebayQuery} page={page} heading={`${t.title} for sale`} limit={12} />
     <div class="btn-row">
       <a class="btn ghost" href={searchUrl({ query: `${r.name} ${denom?.name ?? ""}`.trim(), cid: customId(page, "ruler-denom") })} rel="sponsored nofollow noopener" target="_blank">All {r.name} {denom?.name?.toLowerCase()} listings</a>

@@ -47,7 +47,9 @@
     "match": [
       "eid mar"
     ],
-    "seoTitle": "Brutus EID MAR denarius"
+    "seoTitle": "Brutus EID MAR denarius",
+    "minPrice": 5000,
+    "minPriceNote": "Genuine EID MAR denarii sell for six figures; cheaper listings are almost always replicas, so they are not shown."
   },
   {
     "id": "rrc-443-1",
@@ -178,7 +180,7 @@
     "records": null,
     "fakeRisk": "very high",
     "fakeNotes": "Expensive and famous, so heavily faked. Buy only with a documented provenance from an established dealer or auction house.",
-    "ebayQuery": "caesar dict perpetuo denarius",
+    "ebayQuery": "julius caesar portrait denarius",
     "sources": [
       "crawford-1974",
       "wiki-julius-caesar",
@@ -186,9 +188,13 @@
     ],
     "match": [
       "dict perpet",
-      "dictator perpet"
+      "dictator perpet",
+      "lifetime portrait",
+      "44 bc"
     ],
-    "seoTitle": "Julius Caesar portrait denarius"
+    "seoTitle": "Julius Caesar portrait denarius",
+    "minPrice": 1000,
+    "minPriceNote": "Lifetime Caesar portrait denarii rarely sell for less than a few thousand dollars; listings under $1,000 are not shown."
   },
   {
     "id": "ric-i2-aug-207",

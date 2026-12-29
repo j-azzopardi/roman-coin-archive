@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pull live Roman coin listings from the eBay Browse API into src/data/listings.json.
+// Pull live Roman coin listings from the eBay Browse API into src/data/generated/listings.json.
 //
 // Needs (in .env or the environment):
 //   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET   – from developer.ebay.com (Production keyset)
@@ -23,10 +23,11 @@ const CAMPAIGN = process.env.EPN_CAMPAIGN_ID || "";
 const MARKETPLACE = process.env.EBAY_MARKETPLACE || "EBAY_US";
 const MAX_PER_QUERY = Number(process.env.EBAY_MAX_PER_QUERY || 600);
 const PAGE = 200; // Browse API max page size
-const OUT = path.join(root, "src/data/listings.json");
+const OUT = path.join(root, "src/data/generated/listings.json");
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
 
 const ANCIENT = "4733";
-const EXCLUDE = /\b(replica|reproduction|copy|copies|fantasy|novelty|souvenir|museum quality copy|tribute coin|token|medal|pendant|necklace|ring|jewelry|jewellery|keychain|book|catalog|catalogue|poster|print|lego)\b/i;
+const EXCLUDE = /\b(replica|reproduction|copy|copies|fantasy|novelty|souvenir|museum quality copy|tribute coin|token|medal|pendant|necklace|ring|jewelry|jewellery|keychain|book|catalog|catalogue|poster|print|lego|modern)\b/i;
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "src/data", f), "utf8"));
 const rulers = read("rulers.json");
@@ -36,12 +37,14 @@ const denominations = read("denominations.json");
 // Each query tags the items it returns with a group, e.g. "ruler:nero".
 // `must` = at least one of these strings must appear in the title.
 const queries = [
-  ...rulers.map((r) => ({ q: r.ebayQuery, group: `ruler:${r.slug}`, must: r.match })),
+  ...rulers.map((r) => ({ q: r.ebayQuery, group: `ruler:${r.slug}`, must: r.match, not: r.exclude })),
   ...coinTypes.map((t) => ({
     q: t.ebayQuery,
     group: `type:${t.id}`,
     must: t.match,
     also: rulers.find((r) => r.slug === t.ruler)?.match, // and the ruler's name
+    not: rulers.find((r) => r.slug === t.ruler)?.exclude,
+    minPrice: t.minPrice, // often-faked types: hide implausibly cheap listings
   })),
   ...denominations.map((d) => ({ q: d.ebayQuery, group: `denom:${d.slug}`, must: d.match })),
   { q: "roman coin", group: "general" },
@@ -91,7 +94,7 @@ async function main() {
     const t = item.title.toLowerCase();
     for (const r of rulers) {
       const g = `ruler:${r.slug}`;
-      if (!item.groups.includes(g) && r.match.some((m) => hasWord(t, m))) item.groups.push(g);
+      if (!item.groups.includes(g) && r.match.some((m) => hasWord(t, m)) && !(r.exclude || []).some((m) => hasWord(t, m))) item.groups.push(g);
     }
     for (const d of denominations) {
       const g = `denom:${d.slug}`;
@@ -114,6 +117,9 @@ function keep(item, query) {
   const t = item.title.toLowerCase();
   if (query.must && !query.must.some((m) => hasWord(t, m))) return false;
   if (query.also && !query.also.some((m) => hasWord(t, m))) return false;
+  // Same-name people (Nero Claudius Drusus, Claudius II, Trajan Decius, ...)
+  if (query.not && query.not.some((m) => hasWord(t, m))) return false;
+  if (query.minPrice && item.price < query.minPrice) return false;
   return true;
 }
 
@@ -132,7 +138,6 @@ function normalise(it) {
     url: it.itemWebUrl,
     affiliateUrl: it.itemAffiliateWebUrl || null,
     condition: it.condition || null,
-    seller: it.seller?.username || null,
     feedbackPct: it.seller?.feedbackPercentage ? Number(it.seller.feedbackPercentage) : null,
     feedbackScore: it.seller?.feedbackScore ?? null,
     country: it.itemLocation?.country || null,

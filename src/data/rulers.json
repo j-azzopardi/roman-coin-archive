@@ -84,6 +84,9 @@
       "wiki-augustus",
       "wiki-roman-currency",
       "ans-intro-roman"
+    ],
+    "exclude": [
+      "augusta"
     ]
   },
   {
@@ -109,6 +112,12 @@
     "sources": [
       "wiki-tiberius",
       "wiki-tribute-penny"
+    ],
+    "exclude": [
+      "tiberius ii",
+      "tiberius iii",
+      "constantine",
+      "byzantine"
     ]
   },
   {
@@ -160,6 +169,12 @@
     ],
     "sources": [
       "wiki-claudius"
+    ],
+    "exclude": [
+      "gothicus",
+      "claudius ii",
+      "drusus",
+      "nero claudius"
     ]
   },
   {
@@ -186,6 +201,10 @@
     "sources": [
       "wiki-nero",
       "wiki-denarius"
+    ],
+    "exclude": [
+      "drusus",
+      "nero claudius drusus"
     ]
   },
   {
@@ -211,6 +230,9 @@
     "sources": [
       "wiki-galba",
       "wiki-four-emperors"
+    ],
+    "exclude": [
+      "servius sulpicius galba ii"
     ]
   },
   {
@@ -313,6 +335,9 @@
     "sources": [
       "wiki-titus",
       "wiki-flavian"
+    ],
+    "exclude": [
+      "tatius"
     ]
   },
   {
@@ -364,6 +389,10 @@
     "sources": [
       "wiki-trajan",
       "wiki-nerva-antonine"
+    ],
+    "exclude": [
+      "decius",
+      "trajan decius"
     ]
   },
   {
@@ -416,6 +445,20 @@
     "sources": [
       "wiki-marcus-aurelius",
       "wiki-nerva-antonine"
+    ],
+    "exclude": [
+      "probus",
+      "carus",
+      "carinus",
+      "numerian",
+      "claudius",
+      "caracalla",
+      "elagabalus",
+      "severus alexander",
+      "valerian",
+      "maximian",
+      "constantius",
+      "aurelian"
     ]
   },
   {
@@ -443,6 +486,17 @@
     "sources": [
       "wiki-constantine",
       "wiki-solidus"
+    ],
+    "exclude": [
+      "constantine ii",
+      "constantine iii",
+      "constantine iv",
+      "constantine v",
+      "constantine vi",
+      "constantine vii",
+      "constantine ix",
+      "constantine x",
+      "byzantine"
     ]
   }
 ]

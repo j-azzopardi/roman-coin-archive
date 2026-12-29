@@ -446,14 +446,14 @@
   "page-home": {
     "src": "/images/page-home.jpg",
     "width": 900,
-    "height": 727,
-    "alt": "A coin collection: an album with a pile of coins in front of it",
+    "height": 869,
+    "alt": "Roman coins of Galba, Otho, Vitellius and Vespasian, the four emperors of AD 69",
     "caption": null,
-    "author": "Anemonemma , Generalissima , 3df",
+    "author": "T8612",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Coin_collection.jpg",
-    "file": "Coin_collection.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Year_of_the_Four_Emperors.jpg",
+    "file": "Year_of_the_Four_Emperors.jpg"
   },
   "page-roman": {
     "src": "/images/page-roman.jpg",
@@ -494,13 +494,13 @@
   "page-guides": {
     "src": "/images/page-guides.jpg",
     "width": 900,
-    "height": 675,
-    "alt": "Coin collectors examining coins at a fair",
+    "height": 562,
+    "alt": "Seven Roman antoniniani, from silver to bronze",
     "caption": null,
-    "author": "Billjones94",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Coin_collectors_and_enthusiasts_by_Yogabrata_Chakraborty,_2022.jpg",
-    "file": "Coin_collectors_and_enthusiasts_by_Yogabrata_Chakraborty,_2022.jpg"
+    "author": "M123",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:7antoninianii.jpg",
+    "file": "7antoninianii.jpg"
   }
 }

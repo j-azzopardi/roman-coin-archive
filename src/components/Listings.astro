@@ -31,7 +31,7 @@ const fetched = listings.fetchedAt ? new Date(listings.fetchedAt) : null;
             <div class="body">
               <span class="t">{it.title}</span>
               <span class="p">{fmtMoney(it.price, it.currency)}{it.options.includes("AUCTION") && <small class="muted"> · {it.bids ?? 0} bids</small>}</span>
-              <span class="s">{it.seller}{it.feedbackPct != null && ` · ${it.feedbackPct}% positive`}{it.country && ` · ${it.country}`}</span>
+              <span class="s">{[it.feedbackPct != null && `Seller ${it.feedbackPct}% positive`, it.country].filter(Boolean).join(" · ")}</span>
             </div>
           </a>
         ))}

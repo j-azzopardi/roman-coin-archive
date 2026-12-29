@@ -49,9 +49,9 @@ export const MANIFEST = [
   { key: "dynasty-constantinian", file: "Römische_Goldmünze_Gaudium_Romanorum.jpg", alt: "Gold coin of the Constantinian period with the legend GAVDIVM ROMANORVM" },
 
   // Section pages
-  { key: "page-home", file: "Coin_collection.jpg", alt: "A coin collection: an album with a pile of coins in front of it" },
+  { key: "page-home", file: "Year_of_the_Four_Emperors.jpg", alt: "Roman coins of Galba, Otho, Vitellius and Vespasian, the four emperors of AD 69" },
   { key: "page-roman", file: "Roman_Empire_Trajan_117AD.png", alt: "Map of the Roman Empire at its greatest extent under Trajan, AD 117" },
   { key: "page-twelve-caesars", file: "Suetonius,_De_vita_Caesarum,_Berlin,_Ms._lat._fol._28.jpg", alt: "A manuscript page of Suetonius's Lives of the Caesars, Berlin State Library" },
   { key: "page-value", file: "Marcus_Aurelius_Denarius2.jpg", alt: "Silver denarius of Marcus Aurelius" },
-  { key: "page-guides", file: "Coin_collectors_and_enthusiasts_by_Yogabrata_Chakraborty,_2022.jpg", alt: "Coin collectors examining coins at a fair" },
+  { key: "page-guides", file: "7antoninianii.jpg", alt: "Seven Roman antoniniani, from silver to bronze" },
 ];
