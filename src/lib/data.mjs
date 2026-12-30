@@ -31,9 +31,9 @@ export const rulersForDynasty = (slug) => rulersChrono.filter((r) => r.dynasty =
 export const typeUrl = (t) => `/roman/${t.ruler}/${t.slug}/`;
 export const rulerUrl = (r) => `/roman/${r.slug ?? r}/`;
 
-/** Listings in a group ("ruler:nero", "type:rrc-508-3", "denom:aureus", "general"). */
+/** Listings in a group ("ruler:nero", "type:rrc-508-3", "denom:aureus", "general", or "all"). */
 export function listingsFor(group, { limit = 24, sort = "price-desc" } = {}) {
-  let items = listings.items.filter((i) =>
+  let items = group === "all" ? listings.items : listings.items.filter((i) =>
     i.groups.some((g) => g === group || g.startsWith(group + ":")),
   );
   if (sort === "price-asc") items = [...items].sort((a, b) => a.price - b.price);

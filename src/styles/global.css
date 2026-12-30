@@ -167,3 +167,36 @@ table.data th { font-weight: 600; color: var(--ink-2); background: var(--paper-2
 @media (max-width: 860px) {
   .hero-media > .fig-wide img, .hero-media > .fig-portrait img { max-height: 320px; object-fit: cover; object-position: center 25%; }
 }
+
+/* listing browser: search, filters, sort */
+.lx-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; padding: 14px; margin: 0 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.lx-bar label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.lx-bar input, .lx-bar select { font: inherit; font-size: .9rem; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
+.lx-bar input:focus, .lx-bar select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.lx-bar .lx-q { flex: 1 1 220px; }
+.lx-price { display: flex; align-items: center; gap: 6px; }
+.lx-price input { width: 92px; }
+.lx-checks { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.lx-checks label { flex-direction: row; align-items: center; gap: 6px; font-weight: 500; color: var(--ink); font-size: .88rem; min-height: 40px; }
+.lx-checks input { min-height: 0; width: 18px; height: 18px; accent-color: var(--red); }
+.lx-reset { font: inherit; font-size: .88rem; background: none; border: 0; color: var(--red); text-decoration: underline; cursor: pointer; min-height: 40px; padding: 0 4px; }
+.lx-count { margin: 0 0 10px; }
+.lx-more[hidden] { display: none; }
+button.btn { cursor: pointer; font-family: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lx-filters { flex-basis: 100%; }
+.lx-filters > summary { display: none; }
+.lx-fbody { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+@media (max-width: 640px) {
+  .lx-bar { padding: 12px; }
+  .lx-bar .lx-q { flex-basis: 100%; }
+  .lx-bar > label { flex: 1 1 0; }
+  .lx-filters > summary { display: list-item; cursor: pointer; font-weight: 600; color: var(--red); padding: 8px 0; }
+  .lx-fbody { gap: 10px 12px; padding-top: 6px; }
+  .lx-fbody > label { flex: 1 1 140px; }
+  .lx-fbody select { width: 100%; }
+  .lx-price input { width: 100%; min-width: 0; }
+  .listings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .listing .body { padding: 8px 9px 10px; }
+  .listing .p { font-size: .95rem; }
+}
